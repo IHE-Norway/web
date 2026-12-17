@@ -6,7 +6,7 @@
   </div>
   <nav class="wrap main-nav" id="main-nav" aria-label="Hovedmeny">
     {% for item in site.data.navigation %}
-      <a href="{{ item.url | relative_url }}"{% if page.section == item.id %} class="active"{% endif %}{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+      <a href="{{ item.url | relative_url }}"{% if page.section == item.id or page.url == item.url %} class="active"{% endif %}{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
     {% endfor %}
   </nav>
 </header>

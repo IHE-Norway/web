@@ -6,3 +6,11 @@
 - De to logoene ble eksportert fra original AI/PDF til PNG uten endring av proporsjoner.
 - Full Jekyll-bygging ble ikke gjennomført lokalt fordi Ruby/Jekyll mangler. Nettleserens kjørbare binærfil var heller ikke tilgjengelig, så faktisk mobilvisning, søk og meny er ikke funksjonstestet.
 - Ved første deploy: se Actions for byggefeil; test ruter, mobilmeny, søk, filter, skjermleser, zoom og kontrast manuelt. Faglig innhold og juridiske/organisatoriske opplysninger må godkjennes før offisiell lansering.
+
+## Vedlikeholdsgjennomgang 18.12.2026
+
+- Gjennomgått alle tekstbaserte kildefiler, innholdsmaler, CSS, JavaScript og aktive workflows.
+- Lenkesjekken støtter tom baseurl ved flytting til eget domene; ugyldige lenkeadresser stopper ikke resten av gjennomgangen.
+- Nye arrangementer hentes fra samlingen på forsiden og teknologifilteret fra profilmetadata. Nyhets- og arrangementsrader deler en mal.
+- Seks nettverksfrie Python-regresjonstester, YAML/front matter og JavaScript-syntaks er kontrollert lokalt. Testene kjøres også før lenkesjekken i GitHub Actions.
+- Full Jekyll-bygging og nettlesertest kan ikke kjøres lokalt i dette miljøet. GitHub Pages-bygg og manuell kontroll av publisert nettsted er fortsatt nødvendig. Faglig innhold, personvern og organisasjonsinformasjon er fortsatt utkast.

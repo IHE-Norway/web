@@ -5,7 +5,7 @@ description: Aktuelle saker og kommende møteplasser i IHE-miljøet.
 section: nyheter
 ---
 <h2>Nyheter</h2>
-{% for post in site.posts %}<article class="list-row"><p class="meta">{{ post.date | date: "%d.%m.%Y" }}</p><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | escape }}</p></article>{% else %}<p>Ingen nyheter er publisert ennå.</p>{% endfor %}
+{% for post in site.posts %}{% include list-row.html item=post %}{% else %}<p>Ingen nyheter er publisert ennå.</p>{% endfor %}
 <h2>Arrangementer</h2>
 {% assign events = site.events | sort: 'event_date' %}
-{% for event in events %}<article class="list-row"><p class="meta">{{ event.event_date | date: "%d.%m.%Y" }}</p><h3><a href="{{ event.url | relative_url }}">{{ event.title | escape }}</a></h3><p>{{ event.description | escape }}</p></article>{% else %}<p>Ingen arrangementer er publisert ennå. Se <a href="https://www.ihe-europe.net/">IHE Europe</a> for internasjonale aktiviteter.</p>{% endfor %}
+{% for event in events %}{% include list-row.html item=event %}{% else %}<p>Ingen arrangementer er publisert ennå. Se <a href="https://www.ihe-europe.net/">IHE Europe</a> for internasjonale aktiviteter.</p>{% endfor %}

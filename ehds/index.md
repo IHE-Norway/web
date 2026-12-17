@@ -17,6 +17,6 @@ Hvilke profiler og versjoner som blir relevante for konkrete EHDS-krav, må avkl
 
 ## Kilder
 
-- [European Health Data Space – Europakommisjonen](https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space_en)
+- [European Health Data Space – Europakommisjonen](https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en)
 - [IHE Europe](https://www.ihe-europe.net/)
 - [IHE-profiler]({{ '/spesifikasjoner/' | relative_url }})

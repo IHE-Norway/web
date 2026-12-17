@@ -10,6 +10,7 @@ on:
       - '.github/workflows/linkcheck.yml'
       - 'scripts/linkcheck.py'
       - 'scripts/email_gmail.py'
+      - 'scripts/test_*.py'
 permissions:
   contents: read
 concurrency:
@@ -20,15 +21,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Test skriptene
+        run: python3 -m unittest discover -s scripts -p "test_*.py"
       - name: Test lenker på publisert nettsted
         id: linkcheck
         run: python3 scripts/linkcheck.py
       - name: Lagre lenkerapport
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lenkerapport
           path: linkcheck-report.csv

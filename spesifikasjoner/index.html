@@ -6,13 +6,14 @@ section: spesifikasjoner
 ---
 <div id="profile-controls" hidden class="filters">
   <div><label for="profile-search">Søk etter profil eller bruksområde</label><input id="profile-search" type="search" placeholder="F.eks. dokumentdeling"></div>
-  <div><label for="profile-tech">Teknologi</label><select id="profile-tech"><option value="">Alle</option><option value="FHIR">FHIR</option><option value="SOAP">SOAP</option></select></div>
+  <div><label for="profile-tech">Teknologi</label><select id="profile-tech"><option value="">Alle</option>{% assign technologies = site.profiles | map: "technology" | uniq | sort %}
+      {% for technology in technologies %}<option value="{{ technology | escape }}">{{ technology | escape }}</option>{% endfor %}</select></div>
 </div>
-<p id="profile-count" class="meta" role="status">{{ site.profiles.size }} profiler</p>
+<p id="profile-count" class="meta" role="status">{{ site.profiles.size }} {% if site.profiles.size == 1 %}profil{% else %}profiler{% endif %}</p>
 <div class="profile-grid">
 {% assign profiles = site.profiles | sort: 'short' %}
 {% for profile in profiles %}
-<a class="profile-row" href="{{ profile.url | relative_url }}" data-profile data-tech="{{ profile.technology | escape }}"><strong>{{ profile.short | escape }}</strong><div><h3>{{ profile.title | escape }}</h3><p>{{ profile.description | escape }}</p></div><span class="chip">{{ profile.technology | escape }}</span></a>
+<a class="profile-row" href="{{ profile.url | relative_url }}" data-profile data-tech="{{ profile.technology | escape }}"><strong>{{ profile.short | escape }}</strong><div><h2>{{ profile.title | escape }}</h2><p>{{ profile.description | escape }}</p></div><span class="chip">{{ profile.technology | escape }}</span></a>
 {% endfor %}
 </div>
 <h2>Norske tilpasninger</h2>

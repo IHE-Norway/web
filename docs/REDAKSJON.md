@@ -13,7 +13,7 @@ Kopier _profiles/mhd.md. Velg et unikt kort filnavn. Behold metadata title, shor
 Ny Markdown-fil i _posts med dato i filnavnet, f.eks. YYYY-MM-DD-tittel.md. Metadata med title og description. Bruk ekte publiseringsdato. Fjern prototypenyheten før offisiell lansering.
 
 ## Arrangement
-Opprett Markdown i _events med title, description og event_date (YYYY-MM-DD). Ikke publiser dato, sted eller påmelding før det er bekreftet.
+Opprett Markdown i _events med title, description og event_date (YYYY-MM-DD). Legg til event_end (YYYY-MM-DD) for arrangementer over flere dager. Forsiden viser inntil to kommende eller pågående arrangementer ved siste Jekyll-bygg; arrangementer blir liggende i full oversikt. Ikke publiser dato, sted eller påmelding før det er bekreftet.
 
 ## Forvaltning
 Utpek minst to eiere i organisasjonen. Bruk personlige kontoer med tofaktorautentisering og minste nødvendige tilgang. Gjennomgå lenker og innhold kvartalsvis. Ikke lagre pasientdata, tilgangsnøkler eller interne dokumenter. Avklar lisens for tekst og kode; IHE-logoen har egne bruksregler og omfattes ikke av eventuell kode­lisens.
@@ -31,7 +31,7 @@ Rapporten merker også ufullstendig dekning. Sjekken tester ikke om innholdet er
 
 ## E-postrapport fra lenkesjekken
 
-Rapporten sendes med Gmail API over HTTPS til post@ihe-norge.no etter hver kjøring, også hvis lenkesjekken finner feil. Den inneholder en oppsummering, lenke til kjøringen og CSV-vedlegg hvis tilgjengelig. GitHub bruker OAuth 2.0 med bare sendetilgangen https://www.googleapis.com/auth/gmail.send. SMTP er ikke lenger i bruk.
+Rapporten sendes med Gmail API over HTTPS til post@ihe-norge.no etter hver kjøring, også hvis lenkesjekken finner feil. Den inneholder en oppsummering, lenke til kjøringen og CSV-vedlegg hvis tilgjengelig. GitHub bruker OAuth 2.0 med bare sendetilgangen https://www.googleapis.com/auth/gmail.send. SMTP er ikke lenger i bruk. Det gamle SMTP-skriptet er fjernet fra aktiv kode; det kan finnes i Git-historikken.
 
 ### Engangsoppsett
 

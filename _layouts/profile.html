@@ -2,12 +2,12 @@
 layout: default
 ---
 <div class="page-band"><div class="wrap">
-<nav class="crumb" aria-label="Brødsmulesti"><a href="{{ '/' | relative_url }}">Forside</a> / <a href="{{ '/spesifikasjoner/' | relative_url }}">Spesifikasjoner</a> / {{ page.short | escape }}</nav>
+<nav class="crumb" aria-label="Brødsmulesti"><a href="{{ '/' | relative_url }}">Forside</a> <span aria-hidden="true">/</span> <a href="{{ '/spesifikasjoner/' | relative_url }}">Spesifikasjoner</a> <span aria-hidden="true">/</span> {{ page.short | escape }}</nav>
 <p class="eyebrow">{{ page.domain | escape }} · {{ page.technology | escape }}</p>
 <h1>{{ page.short | escape }}</h1><p class="lead">{{ page.title | escape }}</p>
 </div></div>
 <div class="wrap article with-aside"><article>{{ content }}</article><aside class="info-panel">
 <h2>Om profilen</h2><dl><dt>Domene</dt><dd>{{ page.domain | escape }}</dd><dt>Teknologi</dt><dd>{{ page.technology | escape }}</dd><dt>Bruksområde</dt><dd>{{ page.description | escape }}</dd></dl>
-<a class="button" href="{{ page.source_url }}">Offisiell IHE-spesifikasjon →</a>
+<a class="button" href="{{ page.source_url | escape }}">Offisiell IHE-spesifikasjon →</a>
 <p class="meta">Norsk sammendrag til faglig godkjenning. Se kilden for gjeldende versjon og status.</p>
 </aside></div>

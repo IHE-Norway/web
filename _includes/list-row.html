@@ -1,0 +1,6 @@
+{% assign listing = include.item %}
+<article class="list-row">
+  <p class="meta">{% if listing.event_date %}Arrangement · {{ listing.event_date | date: "%d.%m.%Y" }}{% else %}{{ listing.date | date: "%d.%m.%Y" }}{% endif %}</p>
+  <h3><a href="{{ listing.url | relative_url }}">{{ listing.title | escape }}</a></h3>
+  {% if listing.description %}<p>{{ listing.description | escape }}</p>{% endif %}
+</article>

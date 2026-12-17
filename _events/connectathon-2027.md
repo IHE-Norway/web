@@ -2,6 +2,7 @@
 title: "IHE-Europe Connectathon 2027"
 description: "19.–23. april 2027 i Haag, Nederland. En europeisk møteplass for praktisk testing av interoperabilitet. Påmeldingsfrist for leverandører: 15. januar 2027."
 event_date: "2027-04-19"
+event_end: "2027-04-23"
 ---
 
 **Dato:** 19.–23. april 2027  

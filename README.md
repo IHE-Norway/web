@@ -18,10 +18,11 @@ Alle filer i et offentlig repo er offentlige, også dokumentasjon ekskludert fra
 - _data/navigation.yml: menyens rekkefølge og lenker.
 - _profiles: katalog for IHE-profiler (Markdown med metadata).
 - _posts: nyheter, navngitt YYYY-MM-DD-tittel.md.
-- _events: arrangementer (bruk layout: article, title, description, event_date: YYYY-MM-DD).
+- _events: arrangementer (bruk layout: article, title, description, event_date: YYYY-MM-DD; event_end for flerdagersarrangementer).
 - assets: CSS, JavaScript, logoer.
 - om-oss, spesifikasjoner, testing, praksis, ehds, medlemskap, ressurser, nyheter: innhold.
-- docs: designmanual, redaksjonell veiledning og validering. Ikke med i bygget.
+- docs: designmanual, redaksjonell veiledning, driftsveiledning og validering. Ikke med i bygget.
+- scripts: lenkesjekk, Gmail-rapport og lokale regresjonstester. Ikke med i bygget.
 
 ## Redaktører
 
@@ -29,7 +30,7 @@ Alle filer i et offentlig repo er offentlige, også dokumentasjon ekskludert fra
 
 ## Lokal utvikling (frivillig)
 
-Med Ruby/Bundler installert: `bundle install`, deretter `bundle exec jekyll serve`. Åpne adressen terminalen oppgir. Gemfile bruker GitHub Pages-kompatible avhengigheter.
+Med Ruby/Bundler installert: `bundle install`, deretter `bundle exec jekyll serve`. Åpne adressen terminalen oppgir. Gemfile bruker GitHub Pages-kompatible avhengigheter. Kjør Python-testene fra repoets rot med `python3 -m unittest discover -s scripts -p "test_*.py"`; testene sender ikke e-post eller gjør nettverkskall.
 
 ## Før lansering
 

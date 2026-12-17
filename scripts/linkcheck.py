@@ -27,11 +27,12 @@ NS = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 def config_url():
     config = Path("_config.yml").read_text(encoding="utf-8")
     def setting(key):
-        match = re.search(r"^" + key + r":\s*([^\n]+)", config, re.M)
+        match = re.search(r"^" + key + r":[ \t]*([^\r\n]*)", config, re.M)
         if not match:
             raise ValueError(f"Mangler {key} i _config.yml")
         return match[1].strip().strip("\"'")
-    return setting("url").rstrip("/") + "/" + setting("baseurl").strip("/") + "/"
+    base = setting("baseurl").strip("/")
+    return setting("url").rstrip("/") + ("/" + base if base else "") + "/"
 
 def canonical(url):
     return urllib.parse.urldefrag(url)[0]
@@ -136,8 +137,12 @@ def crawl(root):
             parser = Links()
             parser.feed(raw.decode("utf-8", errors="replace"))
             for href in parser.hrefs:
-                target = canonical(urllib.parse.urljoin(final, href.strip()))
-                parsed = urllib.parse.urlsplit(target)
+                try:
+                    target = canonical(urllib.parse.urljoin(final, href.strip()))
+                    parsed = urllib.parse.urlsplit(target)
+                except ValueError:
+                    notes.append(f"Ugyldig lenke på {canonical(final)}")
+                    continue
                 if parsed.scheme not in ("http", "https"):
                     continue
                 if site_scope(root, target):
