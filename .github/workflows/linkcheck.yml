@@ -9,7 +9,7 @@ on:
     paths:
       - '.github/workflows/linkcheck.yml'
       - 'scripts/linkcheck.py'
-      - 'scripts/email_linkcheck.py'
+      - 'scripts/email_gmail.py'
 permissions:
   contents: read
 concurrency:
@@ -37,10 +37,9 @@ jobs:
       - name: Send e-postrapport
         if: always()
         env:
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ vars.SMTP_PORT || '465' }}
-          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+          GMAIL_FROM: ${{ secrets.GMAIL_FROM }}
           LINKCHECK_OUTCOME: ${{ steps.linkcheck.outcome }}
-        run: python3 scripts/email_linkcheck.py
+        run: python3 scripts/email_gmail.py
