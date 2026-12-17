@@ -1,4 +1,6 @@
 ---
+seo_title: "Pasientens journaldokumenter – IHE i praksis"
+seo_description: "Et illustrativt brukseksempel på dokumentdeling i helse- og omsorgstjenesten med XDS.b, XCA og MHD."
 layout: article
 title: "Pasientens journaldokumenter"
 description: "Illustrativt eksempel på dokumentdeling på tvers av behandlingssteder."

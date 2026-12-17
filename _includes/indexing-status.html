@@ -1,0 +1,4 @@
+{%- assign site_scheme = site.url | slice: 0, 8 -%}
+{%- if site.indexable == true and site.production_url != empty and site.url == site.production_url and site_scheme == "https://" -%}
+  {%- unless site.url contains "github.io" -%}true{%- else -%}false{%- endunless -%}
+{%- else -%}false{%- endif -%}

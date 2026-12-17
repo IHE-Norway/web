@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /robots.txt
+---
+User-agent: *
+Allow: /
+{% capture indexing_status %}{% include indexing-status.html %}{% endcapture %}{% assign indexing_status = indexing_status | strip %}{% if indexing_status == 'true' %}
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
+{% endif %}

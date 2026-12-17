@@ -52,3 +52,7 @@ Ikke legg nøkler eller tokens i kode, logger eller chat. Hvis konfigurasjon man
 
 
 Se også [Lenkesjekker – drift og feilsøking (Word)](IHE_Norge_Lenkesjekker_Drift_og_feilsoking.docx) for fullstendig driftsveiledning, oppsett og feilhistorikk.
+
+## SEO og lansering
+
+Følg [SEO-veiledningen](SEO.md). Bruk unike, beskrivende titler og metabeskrivelser, eventuelt seo_title og seo_description i front matter. Prototypen er merket noindex; aktivering krever eksplisitt indexable: true og at url og production_url samsvarer på godkjent HTTPS-domene. Ikke send prototypens sitemap til søkemotorene. Kontroller SEO-workflowen ved endringer og deretter faktisk publiserte sider.

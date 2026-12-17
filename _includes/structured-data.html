@@ -1,0 +1,77 @@
+{% assign home_url = '/' | absolute_url %}
+{% assign org_logo = site.logo | absolute_url %}
+{% if page.url == '/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": {{ home_url | append: '#organization' | jsonify }},
+  "name": {{ site.title | jsonify }},
+  "alternateName": "IHE Norway",
+  "url": {{ home_url | jsonify }},
+  "logo": {{ org_logo | jsonify }},
+  "description": {{ site.description | jsonify }}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ site.title | jsonify }},
+  "url": {{ home_url | jsonify }},
+  "inLanguage": {{ site.lang | jsonify }},
+  "publisher": {"@id": {{ home_url | append: '#organization' | jsonify }}}
+}
+</script>
+{% elsif page.url != '/404.html' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Forside", "item": {{ home_url | jsonify }}},
+    {% if page.collection == 'profiles' %}
+    {"@type": "ListItem", "position": 2, "name": "Spesifikasjoner", "item": {{ '/spesifikasjoner/' | absolute_url | jsonify }}},
+    {"@type": "ListItem", "position": 3, "name": {{ page.short | jsonify }}, "item": {{ seo_url | jsonify }}}
+    {% else %}
+    {"@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": {{ seo_url | jsonify }}}
+    {% endif %}
+  ]
+}
+</script>
+{% endif %}
+{% if page.collection == 'posts' and page.noindex != true %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ seo_description | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  {% if page.last_modified_at %}"dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},{% endif %}
+  "inLanguage": {{ site.lang | jsonify }},
+  "mainEntityOfPage": {{ seo_url | jsonify }},
+  "publisher": {"@type": "Organization", "@id": {{ home_url | append: '#organization' | jsonify }}, "name": {{ site.title | jsonify }}, "logo": {"@type": "ImageObject", "url": {{ org_logo | jsonify }}}}
+}
+</script>
+{% endif %}
+{% if page.collection == 'events' and page.event_date and page.event_venue and page.event_city and page.event_country %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ page.title | jsonify }},
+  "description": {{ seo_description | jsonify }},
+  "url": {{ seo_url | jsonify }},
+  "startDate": {{ page.event_date | date: '%Y-%m-%d' | jsonify }},
+  {% if page.event_end %}"endDate": {{ page.event_end | date: '%Y-%m-%d' | jsonify }},{% endif %}
+  "location": {
+    "@type": "Place",
+    "name": {{ page.event_venue | jsonify }},
+    "address": {"@type": "PostalAddress", "addressLocality": {{ page.event_city | jsonify }}, "addressCountry": {{ page.event_country | jsonify }}}
+  }{% if page.event_organizer %},
+  "organizer": {"@type": "Organization", "name": {{ page.event_organizer | jsonify }}{% if page.event_organizer_url %}, "url": {{ page.event_organizer_url | jsonify }}{% endif %}}
+  {% endif %}
+}
+</script>
+{% endif %}

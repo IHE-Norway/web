@@ -1,4 +1,6 @@
 ---
+seo_title: "IHE XCA – dokumentdeling på tvers av samhandlingsdomener"
+seo_description: "Lær hvordan Cross-Community Access (XCA) støtter søk etter og uthenting av dokumenter på tvers av samhandlingsfellesskap."
 title: "Cross-Community Access"
 short: "XCA"
 domain: ITI

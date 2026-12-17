@@ -2,6 +2,10 @@ title: IHE Norge
 description: Bedre samhandling i helsetjenesten gjennom koordinert bruk av internasjonale standarder.
 url: "https://ihe-norway.github.io"
 baseurl: "/web"
+# Launch only after the custom HTTPS domain and content have been approved.
+indexable: false
+production_url: ""
+logo: "/assets/images/ihe-norge.png"
 lang: nb
 timezone: Europe/Oslo
 markdown: kramdown

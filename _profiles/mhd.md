@@ -1,4 +1,6 @@
 ---
+seo_title: "IHE MHD – FHIR-basert dokumentdeling"
+seo_description: "Lær hvordan Mobile access to Health Documents (MHD) bruker HL7 FHIR for publisering, søk og uthenting av dokumenter."
 title: "Mobile access to Health Documents"
 short: "MHD"
 domain: ITI

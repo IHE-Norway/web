@@ -1,4 +1,5 @@
 ---
+noindex: true
 title: "Forslag til nytt nettsted"
 description: "Dette er en prototypetekst som viser hvordan nyheter kan presenteres."
 ---

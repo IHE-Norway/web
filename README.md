@@ -46,3 +46,7 @@ Offisiell oppsettsveiledning: https://docs.github.com/en/pages/setting-up-a-gith
 ## Eget domene senere
 
 Testen bruker `baseurl: "/web"` og alle interne lenker benytter Jekylls relative_url-filter. Når domenet kobles til dette repositoriet, sett url til den nye HTTPS-adressen og baseurl til tom streng dersom nettstedet skal ligge på roten av domenet. Konfigurer DNS og HTTPS i Pages etter gjeldende GitHub-veiledning.
+
+## Søkemotoroptimalisering
+
+Prototypen er konfigurert med noindex. Ikke endre indexable før nettstedet er godkjent og riktig HTTPS-domene er på plass. Ved lansering må url og production_url samsvare. Se [SEO-veiledningen](docs/SEO.md) for lanseringssjekk, Search Console og automatiske kvalitetskontroller.

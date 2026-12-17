@@ -1,4 +1,6 @@
 ---
+seo_title: "IHE XDS.b – dokumentdeling i helsetjenesten"
+seo_description: "Lær hvordan IHE XDS.b støtter registrering, søk og uthenting av journaldokumenter innenfor et samhandlingsdomene, med lenke til spesifikasjonen."
 title: "Cross-Enterprise Document Sharing"
 short: "XDS.b"
 domain: ITI

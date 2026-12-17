@@ -1,4 +1,6 @@
 ---
+seo_title: "IHE og EHDS – European Health Data Space"
+seo_description: "Les om hvordan IHE-integrasjonsprofiler kan støtte interoperabilitet i arbeidet med European Health Data Space (EHDS) og helsedatautveksling."
 layout: article
 title: "IHE og EHDS"
 description: "Internasjonal standardisering og interoperabilitet i Europa."

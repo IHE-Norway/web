@@ -1,4 +1,6 @@
 ---
+seo_title: "Testing av interoperabilitet og IHE Connectathon"
+seo_description: "Slik kan virksomheter og leverandører forberede og gjennomføre interoperabilitetstesting med IHE-profiler, Connectathon og Gazelle."
 layout: article
 title: "Testing"
 description: "Fra spesifikasjon til verifisert interoperabilitet."

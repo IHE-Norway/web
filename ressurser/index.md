@@ -1,4 +1,6 @@
 ---
+seo_title: "Hva er IHE? Kunnskap og ressurser"
+seo_description: "Lær hva IHE er, hva integrasjonsprofiler, aktører og transaksjoner betyr, og finn lenker til tekniske rammeverk og standardiseringsorganisasjoner."
 layout: article
 title: "Kunnskap og ressurser"
 description: "Et utgangspunkt for å forstå og ta i bruk IHE."
