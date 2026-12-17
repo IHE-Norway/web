@@ -1,6 +1,8 @@
 """Offline regression tests for the link checker and report email."""
 import base64
 import csv
+import io
+from contextlib import redirect_stdout
 import email
 import json
 import os
@@ -61,6 +63,12 @@ class LinkCheckTest(unittest.TestCase):
 
 
 class GmailTest(unittest.TestCase):
+    def setUp(self):
+        # Keep simulated sends out of the real delivery log.
+        capture = redirect_stdout(io.StringIO())
+        capture.__enter__()
+        self.addCleanup(capture.__exit__, None, None, None)
+
     def test_missing_configuration(self):
         with patch.dict(os.environ, {}, clear=True), patch.object(email_gmail, 'post') as post:
             self.assertEqual(email_gmail.main(), 0)
