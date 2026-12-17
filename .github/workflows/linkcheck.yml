@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/linkcheck.yml'
       - 'scripts/linkcheck.py'
+      - 'scripts/email_linkcheck.py'
 permissions:
   contents: read
 concurrency:
@@ -23,6 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Test lenker på publisert nettsted
+        id: linkcheck
         run: python3 scripts/linkcheck.py
       - name: Lagre lenkerapport
         if: always()
@@ -32,3 +34,13 @@ jobs:
           path: linkcheck-report.csv
           if-no-files-found: warn
           retention-days: 30
+      - name: Send e-postrapport
+        if: always()
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          LINKCHECK_OUTCOME: ${{ steps.linkcheck.outcome }}
+        run: python3 scripts/email_linkcheck.py

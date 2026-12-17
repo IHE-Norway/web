@@ -28,3 +28,16 @@ Sjekken kjøres hver mandag ca. kl. 07.17 (Europe/Oslo) i GitHub Actions, og kan
 - **Må undersøkes:** f.eks. 403, 429, serverfeil eller tidsavbrudd. Det betyr ikke nødvendigvis at lenken er brutt.
 
 Rapporten merker også ufullstendig dekning. Sjekken tester ikke om innholdet er faglig riktig, mailto-lenker eller fragmenter. Den stopper ikke Pages-publisering og endrer aldri lenker automatisk. Ved bytte til eget domene følger sjekken url/baseurl i _config.yml.
+
+## E-postrapport fra lenkesjekken
+
+Rapporten er adressert til post@ihe-norge.no og sendes etter hver kjøring, også hvis lenkesjekken finner feil. Den inneholder en oppsummering, lenke til kjøringen og CSV-vedlegg hvis tilgjengelig. Hvis SMTP ikke er konfigurert, vises dette i GitHub Actions-sammendraget uten at lenkesjekken stoppes. En SMTP-feil etter konfigurasjon markeres som mislykket utsending.
+
+For å aktivere utsending må en administrator legge inn følgende repository secrets under Settings → Secrets and variables → Actions:
+
+- SMTP_HOST: e-postleverandørens autentiserte SMTP-server.
+- SMTP_USERNAME: brukernavn.
+- SMTP_PASSWORD: app-passord eller SMTP-nøkkel (ikke vanlig kontopassord hvis leverandøren tilbyr separat nøkkel).
+- SMTP_FROM: en avsenderadresse leverandøren godkjenner.
+
+Valgfri repository variable SMTP_PORT: 587 (standard, STARTTLS) eller 465 (TLS). Verifiser at leverandøren tillater autentisert SMTP fra GitHub Actions. Leverandører som krever OAuth/API trenger en tilpasset integrasjon. Legg aldri passord/nøkler i koden, logger eller chat. Når verdiene er lagt inn, kjør lenkesjekk manuelt og bekreft i mottakerens innboks. SMTP-aksept alene bekrefter ikke faktisk levering. GitHub kan ikke sende e-post hvis hele runneren ikke starter eller kjøringen avbrytes før e-poststeget.
