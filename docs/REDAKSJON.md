@@ -49,3 +49,6 @@ Rapporten sendes med Gmail API over HTTPS til post@ihe-norge.no etter hver kjør
 6. Kjør lenkesjekken manuelt og bekreft mottak i innboksen. Fjern gamle SMTP-innstillinger og tilbakekall det ubrukte app-passordet når ny løsning er bekreftet.
 
 Ikke legg nøkler eller tokens i kode, logger eller chat. Hvis konfigurasjon mangler, beholdes lenkerapporten og e-poststeget gir en merknad. Feil ved OAuth eller Gmail markeres som feil i kjøringen uten at hemmeligheter logges. Ved invalid_grant kan en ny autorisering og refresh-token være nødvendig. Gmail-aksept bekrefter ikke faktisk levering. GitHub kan ikke sende e-post hvis runneren ikke starter eller kjøringen avbrytes før e-poststeget. Ved uavklart sendefeil gjøres ikke automatisk nytt sendeforsøk, for å unngå duplikater.
+
+
+Se også [Lenkesjekker – drift og feilsøking (Word)](IHE_Norge_Lenkesjekker_Drift_og_feilsoking.docx) for fullstendig driftsveiledning, oppsett og feilhistorikk.
