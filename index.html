@@ -1,0 +1,28 @@
+---
+layout: default
+title: Forside
+---
+<section class="hero">
+<div class="wrap hero-inner">
+  <div><p class="eyebrow">Interoperabilitet i helse- og omsorgstjenesten</p><h1>Bedre samhandling<br class="desktop-break"> i helsetjenesten</h1><p class="lead">IHE Norge samler fagmiljøer og leverandører for å fremme praktisk bruk av interoperabilitetsstandarder.</p>
+  <div class="actions"><a class="button" href="{{ '/spesifikasjoner/' | relative_url }}">Utforsk IHE-profiler →</a><a class="button secondary" href="{{ '/medlemskap/' | relative_url }}">Bli med i IHE Norge</a></div></div>
+  <div class="hero-graphic" aria-label="Standarder og IHE-profiler bidrar til samhandling mellom aktører">
+    <div class="diagram-title">Fra standard til samhandling</div>
+    <div class="diagram-standards"><span>HL7</span><span>DICOM</span><span>ISO</span></div><div class="diagram-line"></div>
+    <div class="diagram-main">IHE-integrasjonsprofiler</div><div class="diagram-line"></div>
+    <div class="diagram-end"><span>Helsevirksomheter</span><span>Leverandører</span></div>
+  </div>
+</div>
+</section>
+<section class="wrap section">
+<h2>Finn det du trenger</h2>
+<div class="cards">
+<a class="card" href="{{ '/spesifikasjoner/' | relative_url }}"><h3>Spesifikasjoner</h3><p>Finn internasjonale profiler og norske tilpasninger.</p><span>Utforsk profiler →</span></a>
+<a class="card" href="{{ '/testing/' | relative_url }}"><h3>Testing</h3><p>Les om Connectathon, testverktøy og testmuligheter.</p><span>Se testmuligheter →</span></a>
+<a class="card" href="{{ '/praksis/' | relative_url }}"><h3>IHE i praksis</h3><p>Se hvordan profiler kan støtte informasjonsdeling i helsetjenesten.</p><span>Se brukseksempler →</span></a>
+</div>
+</section>
+<section class="tint"><div class="wrap section split"><div><h2>IHE og europeisk samhandling</h2><p>Utforsk sammenhengen mellom IHE, internasjonale standarder og arbeidet med European Health Data Space (EHDS).</p><a class="text-link" href="{{ '/ehds/' | relative_url }}">Les mer om IHE og EHDS →</a></div><div><h2>Et felles fagmiljø</h2><p>For virksomheter, myndigheter, leverandører og fagpersoner som vil bidra til bedre samhandling.</p><a class="text-link" href="{{ '/medlemskap/' | relative_url }}">Medlemskap og deltakelse →</a></div></div></section>
+<section class="wrap section"><div class="section-top"><h2>Nyheter og arrangementer</h2><a href="{{ '/nyheter/' | relative_url }}">Se alle →</a></div>
+{% for post in site.posts limit:3 %}<article class="list-row"><p class="meta">{{ post.date | date: "%d.%m.%Y" }}</p><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.description | escape }}</p></article>{% else %}<p>Ingen nyheter er publisert ennå.</p>{% endfor %}
+</section>

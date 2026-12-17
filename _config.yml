@@ -1,0 +1,28 @@
+title: IHE Norge
+description: Bedre samhandling i helsetjenesten gjennom koordinert bruk av internasjonale standarder.
+url: "https://ihe-norway.github.io"
+baseurl: "/web"
+lang: nb
+timezone: Europe/Oslo
+markdown: kramdown
+permalink: /nyheter/:year/:month/:day/:title/
+collections:
+  profiles:
+    output: true
+    permalink: /spesifikasjoner/:name/
+  events:
+    output: true
+    permalink: /nyheter/arrangementer/:name/
+defaults:
+  - scope: {path: "", type: profiles}
+    values: {layout: profile, section: spesifikasjoner}
+  - scope: {path: "", type: posts}
+    values: {layout: article, section: nyheter}
+  - scope: {path: "", type: events}
+    values: {layout: article, section: nyheter}
+exclude:
+  - README.md
+  - docs
+  - Gemfile
+  - Gemfile.lock
+  - vendor

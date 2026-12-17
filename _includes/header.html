@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap header-top">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="IHE Norge – forside"><img src="{{ '/assets/images/ihe-norge.png' | relative_url }}" width="1125" height="388" alt="IHE Norge – Integrating the Healthcare Enterprise"></a>
+    <button class="menu-toggle" type="button" hidden aria-expanded="false" aria-controls="main-nav">Meny <span aria-hidden="true">☰</span></button>
+    <div class="network"><a href="https://www.ihe-europe.net/">IHE Europe</a><a href="https://www.ihe.net/">IHE International</a></div>
+  </div>
+  <nav class="wrap main-nav" id="main-nav" aria-label="Hovedmeny">
+    {% for item in site.data.navigation %}
+      <a href="{{ item.url | relative_url }}"{% if page.section == item.id %} class="active"{% endif %}{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+    {% endfor %}
+  </nav>
+</header>

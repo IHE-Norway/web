@@ -1,0 +1,24 @@
+- title: Om oss
+  url: /om-oss/
+  id: om-oss
+- title: Spesifikasjoner
+  url: /spesifikasjoner/
+  id: spesifikasjoner
+- title: Testing
+  url: /testing/
+  id: testing
+- title: IHE i praksis
+  url: /praksis/
+  id: praksis
+- title: IHE og EHDS
+  url: /ehds/
+  id: ehds
+- title: Medlemskap
+  url: /medlemskap/
+  id: medlemskap
+- title: Kunnskap og ressurser
+  url: /ressurser/
+  id: ressurser
+- title: Nyheter og arrangementer
+  url: /nyheter/
+  id: nyheter

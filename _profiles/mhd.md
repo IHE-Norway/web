@@ -1,0 +1,21 @@
+---
+title: "Mobile access to Health Documents"
+short: "MHD"
+domain: ITI
+technology: FHIR
+description: "FHIR-basert dokumentdeling"
+source_url: "https://profiles.ihe.net/ITI/MHD/"
+---
+
+## Hva beskriver MHD?
+
+MHD gir et standardisert, FHIR-basert grensesnitt for å publisere, finne og hente dokumenter. Profilen kan brukes som grensesnitt mot ulike dokumentdelingsarkitekturer.
+
+## Når er profilen aktuell?
+
+Når klienter trenger et enklere HTTP-basert grensesnitt for dokumentdeling, for eksempel i applikasjoner, portaler eller integrasjoner. MHD er ikke begrenset til mobile enheter.
+
+## Relevante profiler
+
+- [XDS.b]({{ '/spesifikasjoner/xds/' | relative_url }})
+- [XCA]({{ '/spesifikasjoner/xca/' | relative_url }})

@@ -1,0 +1,36 @@
+# Digital designmanual – IHE Norge
+
+Status: forslag, 17.12.2026. Grunnlag: IHE Regional LOGO guide s. 2–4 og de to originale AI-filene fra prosjektet. Logoene er eksportert til transparent PNG, med uendrede proporsjoner. Originalfilene beholdes utenfor det offentlige repositoriet.
+
+## Farger
+
+| Bruk | Verdi |
+|---|---|
+| Primær | #330066 |
+| Aksent og fokus | #6600CC |
+| Oransje (grafiske detaljer) | #FF6600 |
+| Lys bakgrunn | #F4F0F9 |
+| Hvit | #FFFFFF |
+| Brødtekst | #24212B |
+| Sekundærtekst | #5F5969 |
+
+Logoens eksisterende farger beholdes. Manualen angir både RGB og HEX for lilla, men de er ikke helt samstemmende for primærfargen. Nettpaletten bruker HEX-verdiene i guiden; oransje er forslag til digital aksent. Bekreft med profilansvarlig før lansering. Oransje brukes ikke som vanlig tekst på hvit bakgrunn.
+
+## Logo
+- Norsk logo på bokmålssidene; engelsk variant tilgjengelig ved eventuell oversettelse.
+- Ingen forvrengning, omfarging, endring av teksten eller rearrangering.
+- Fri plass rundt logoen minst 1/2 X iht. originalguide. Kontroller ved endelig implementering.
+- Minste trykkbredde 2,5 cm; nettstedet bruker ca. 210–270 CSS-piksler, responsivt.
+- Hvit bakgrunn, tydelig tekstalternativ. Ingen ekstern logo uten tillatelse.
+
+## Typografi og layout
+Helvetica Neue, Arial, sans-serif. Brødtekst 17 px og linjehøyde 1,65. H1 38–64 px, H2 23–32 px. Lesbar artikkelbredde maksimalt 850 px, hovedcontainer maks. 1160 px. Bruk overskrifter semantisk, en H1 per side. Kort, gjenbrukbare artikkelmaler og primærknapper. Lenker skal kunne identifiseres uten farge alene.
+
+## Komponenter
+Toppfelt med logo, global meny, brødsmuler, hero, kort, informasjonsboks, primær/sekundær lenkeknapp, profiloversikt, sidefot. Mobilmeny med aria-expanded og tastaturstøtte; uten JavaScript vises alle menylenker.
+
+## Tilgjengelighet
+WCAG 2.1 AA som mål. Verifiser kontrast, alternativ tekst, tastaturfokus, zoom, mobilvisning og skjermleser før produksjon. Ikke bruk bilder av tekst utover selve logoen. Ingen automatisk avspilling eller avhengighet av musepeker.
+
+## Redaksjonell stil
+Bruk norsk bokmål, presise faguttrykk og forklar forkortelser ved første bruk. Lenke til autoritative kilder i stedet for å kopiere profiler. Merk illustrasjoner og status; unngå påstander om konkrete installasjoner, medlemsvilkår eller regelverkskrav uten verifisering.
