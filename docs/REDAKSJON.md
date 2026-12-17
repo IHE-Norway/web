@@ -31,13 +31,21 @@ Rapporten merker også ufullstendig dekning. Sjekken tester ikke om innholdet er
 
 ## E-postrapport fra lenkesjekken
 
-Rapporten er adressert til post@ihe-norge.no og sendes etter hver kjøring, også hvis lenkesjekken finner feil. Den inneholder en oppsummering, lenke til kjøringen og CSV-vedlegg hvis tilgjengelig. Hvis SMTP ikke er konfigurert, vises dette i GitHub Actions-sammendraget uten at lenkesjekken stoppes. En SMTP-feil etter konfigurasjon markeres som mislykket utsending.
+Rapporten sendes med Gmail API over HTTPS til post@ihe-norge.no etter hver kjøring, også hvis lenkesjekken finner feil. Den inneholder en oppsummering, lenke til kjøringen og CSV-vedlegg hvis tilgjengelig. GitHub bruker OAuth 2.0 med bare sendetilgangen https://www.googleapis.com/auth/gmail.send. SMTP er ikke lenger i bruk.
 
-For å aktivere utsending må en administrator legge inn følgende repository secrets under Settings → Secrets and variables → Actions:
+### Engangsoppsett
 
-- SMTP_HOST: e-postleverandørens autentiserte SMTP-server.
-- SMTP_USERNAME: brukernavn.
-- SMTP_PASSWORD: app-passord eller SMTP-nøkkel (ikke vanlig kontopassord hvis leverandøren tilbyr separat nøkkel).
-- SMTP_FROM: en avsenderadresse leverandøren godkjenner.
+1. Logg inn i Google Cloud Console med den dedikerte Gmail-kontoen og opprett et prosjekt. Aktiver Gmail API.
+2. Konfigurer Google Auth Platform (External for vanlig Gmail; bruk den dedikerte kontoen som testbruker om nødvendig). For varig drift må appen ikke bli stående i Testing, der refresh-token normalt utløper etter sju dager.
+3. Opprett en OAuth-klient av typen Web application, med autorisert redirect URI https://developers.google.com/oauthplayground.
+4. Åpne OAuth 2.0 Playground. Velg Use your own OAuth credentials, Server-side, Offline og Consent Screen. Legg inn klient-ID og klienthemmelighet. Autoriser bare https://www.googleapis.com/auth/gmail.send med den dedikerte Gmail-kontoen og bytt autorisasjonskoden mot en refresh-token.
+5. Legg inn følgende repository secrets i GitHub (Settings → Secrets and variables → Actions):
 
-Valgfri repository variable SMTP_PORT: 465 (standard, TLS) eller 587 (STARTTLS). Verifiser at leverandøren tillater autentisert SMTP fra GitHub Actions. Leverandører som krever OAuth/API trenger en tilpasset integrasjon. Legg aldri passord/nøkler i koden, logger eller chat. Når verdiene er lagt inn, kjør lenkesjekk manuelt og bekreft i mottakerens innboks. SMTP-aksept alene bekrefter ikke faktisk levering. GitHub kan ikke sende e-post hvis hele runneren ikke starter eller kjøringen avbrytes før e-poststeget.
+- GMAIL_CLIENT_ID: OAuth-klientens ID.
+- GMAIL_CLIENT_SECRET: OAuth-klientens hemmelighet.
+- GMAIL_REFRESH_TOKEN: refresh-token fra Google, ikke access-token.
+- GMAIL_FROM: full Gmail-adresse til den autoriserte kontoen.
+
+6. Kjør lenkesjekken manuelt og bekreft mottak i innboksen. Fjern gamle SMTP-innstillinger og tilbakekall det ubrukte app-passordet når ny løsning er bekreftet.
+
+Ikke legg nøkler eller tokens i kode, logger eller chat. Hvis konfigurasjon mangler, beholdes lenkerapporten og e-poststeget gir en merknad. Feil ved OAuth eller Gmail markeres som feil i kjøringen uten at hemmeligheter logges. Ved invalid_grant kan en ny autorisering og refresh-token være nødvendig. Gmail-aksept bekrefter ikke faktisk levering. GitHub kan ikke sende e-post hvis runneren ikke starter eller kjøringen avbrytes før e-poststeget. Ved uavklart sendefeil gjøres ikke automatisk nytt sendeforsøk, for å unngå duplikater.
