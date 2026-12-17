@@ -17,3 +17,14 @@ Opprett Markdown i _events med title, description og event_date (YYYY-MM-DD). Ik
 
 ## Forvaltning
 Utpek minst to eiere i organisasjonen. Bruk personlige kontoer med tofaktorautentisering og minste nødvendige tilgang. Gjennomgå lenker og innhold kvartalsvis. Ikke lagre pasientdata, tilgangsnøkler eller interne dokumenter. Avklar lisens for tekst og kode; IHE-logoen har egne bruksregler og omfattes ikke av eventuell kode­lisens.
+
+
+## Automatisk lenkesjekk
+
+Sjekken kjøres hver mandag ca. kl. 07.17 (Europe/Oslo) i GitHub Actions, og kan kjøres manuelt under Actions → Lenkesjekk – IHE Norge → Run workflow. Den leser det publiserte nettstedets sitemap og navigerbare HTML-sider, tester eksterne HTTP(S)-lenker og registrerer hvilke sider de står på. Rapporten vises i kjøringens Summary, og en CSV med alle lenkene kan lastes ned fra Artifacts i 30 dager.
+
+- **OK:** HTTP 2xx. **Omdirigert:** fungerende adresse som leder videre. Vurder å oppdatere lenken.
+- **Brutt:** HTTP 404 eller 410. Kontroller i nettleseren og erstatt med korrekt kilde.
+- **Må undersøkes:** f.eks. 403, 429, serverfeil eller tidsavbrudd. Det betyr ikke nødvendigvis at lenken er brutt.
+
+Rapporten merker også ufullstendig dekning. Sjekken tester ikke om innholdet er faglig riktig, mailto-lenker eller fragmenter. Den stopper ikke Pages-publisering og endrer aldri lenker automatisk. Ved bytte til eget domene følger sjekken url/baseurl i _config.yml.

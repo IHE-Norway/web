@@ -1,0 +1,11 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for item in site.pages %}{% assign last = item.url | slice: -1, 1 %}{% if item.url contains '.html' or last == '/' %}{% unless item.url == '/404.html' %}<url><loc>{{ item.url | absolute_url | xml_escape }}</loc></url>{% endunless %}{% endif %}{% endfor %}
+{% for item in site.posts %}<url><loc>{{ item.url | absolute_url | xml_escape }}</loc></url>{% endfor %}
+{% for item in site.profiles %}<url><loc>{{ item.url | absolute_url | xml_escape }}</loc></url>{% endfor %}
+{% for item in site.events %}<url><loc>{{ item.url | absolute_url | xml_escape }}</loc></url>{% endfor %}
+</urlset>
