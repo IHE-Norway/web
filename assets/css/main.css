@@ -383,11 +383,18 @@ ul,ol {
   border-radius:12px;
 }
 .hero-photo figcaption {
-  margin-top:3px;
+  position:absolute;
+  right:10px;
+  bottom:10px;
+  margin:0;
+  max-width:calc(100% - 20px);
+  padding:4px 8px;
+  border-radius:4px;
+  background:rgba(38,0,76,.82);
+  color:#fff;
   text-align:right;
   font-size:.72rem;
   line-height:1.35;
-  color:var(--muted);
 }
 .hero-graphic {
   margin:0;
