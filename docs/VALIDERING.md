@@ -17,3 +17,5 @@
 
 ## Strukturendring 21.12.2026
 Oppdatert meny og profilkatalog. Valider med SEO-workflow og kontroller undermeny, filtre og intern navigasjon på desktop/mobil. Tidligere kontrollresultater gjelder tidligere versjoner.
+
+SEO-kontrollen inkluderer en test av interne mål, ankre og navigerbarhet fra forsiden.

@@ -4,7 +4,7 @@ short: PDQm
 domain: ITI
 technology: FHIR
 description: FHIR-basert søk etter pasientdemografi.
-source_url: https://profiles.ihe.net/
+source_url: https://profiles.ihe.net/ITI/PDQm/index.html
 relevance:
 - 'NO'
 - EU

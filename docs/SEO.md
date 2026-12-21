@@ -50,3 +50,5 @@ Lokalt etter Jekyll-bygg: `python3 scripts/check_seo.py _site`.
 - [Google: Event-data](https://developers.google.com/search/docs/appearance/structured-data/event)
 - [Rich Results Test](https://search.google.com/test/rich-results)
 - [PageSpeed Insights](https://pagespeed.web.dev/)
+
+Kontrollen sjekker også interne lenker og at alle genererte innholdssider kan nås fra forsiden. 404-siden er unntatt navigerbarhetskravet.

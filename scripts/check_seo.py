@@ -3,7 +3,7 @@
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin, unquote
 import json
 import re
 import sys
@@ -21,9 +21,15 @@ class Page(HTMLParser):
         self.canonicals = []
         self.images_without_alt = 0
         self.h1 = 0
+        self.links = []
+        self.ids = set()
 
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
+        if fields.get('id'):
+            self.ids.add(fields['id'])
+        if tag == 'a' and fields.get('href'):
+            self.links.append(fields['href'])
         if tag == 'title':
             self.in_title = True
         elif tag == 'meta':
@@ -72,6 +78,7 @@ def main():
     descriptions = Counter()
     seen = {}
     types = set()
+    pages = {}
 
     files = sorted(root.rglob('*.html'))
     if not files:
@@ -117,6 +124,37 @@ def main():
             except (ValueError, AttributeError) as exc:
                 problems.append(f'{rel}: ugyldig JSON-LD: {exc}')
         seen[expected_url] = (noindex, rel)
+        pages[expected_url] = parser
+
+    # Check local destinations and reachability independently of the XML sitemap.
+    graph = {u: set() for u in pages}
+    for source, parser in pages.items():
+        for href in parser.links:
+            target = urlsplit(urljoin(source, href))
+            if target.scheme not in ('http', 'https') or target.netloc != urlsplit(url).netloc:
+                continue
+            path = unquote(target.path)
+            if path.endswith('/index.html'):
+                path = path[:-len('index.html')]
+            dest = target.scheme + '://' + target.netloc + path
+            if dest not in pages and dest + '/' in pages:
+                dest += '/'
+            if dest in pages:
+                graph[source].add(dest)
+                if target.fragment and unquote(target.fragment) not in pages[dest].ids:
+                    problems.append(f'{source}: manglende anker {href}')
+            elif path.startswith(baseurl + '/') and not (root / path[len(baseurl):].lstrip('/')).is_file():
+                problems.append(f'{source}: intern lenke uten mål {href}')
+    reached = set()
+    pending = [expected_base + '/']
+    while pending:
+        current = pending.pop()
+        if current in reached:
+            continue
+        reached.add(current)
+        pending.extend(graph.get(current, set()) - reached)
+    for orphan in sorted(set(pages) - reached - {expected_base + '/404.html'}):
+        problems.append(f'Side uten navigerbar inngang: {orphan}')
 
     for value, count in titles.items():
         if count > 1:
@@ -155,7 +193,7 @@ def main():
     if problems:
         print('\n'.join(problems))
         return 1
-    print('OK: titler, metadata, canonical, JSON-LD, sitemap og robots-policy.')
+    print('OK: titler, metadata, canonical, JSON-LD, sitemap, internlenker, navigerbarhet og robots-policy.')
     return 0
 
 
