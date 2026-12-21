@@ -2,7 +2,7 @@
 layout: article
 title: "Medlemskap og deltakelse"
 description: "For virksomheter og fagmiljøer som vil bidra til bedre interoperabilitet."
-section: medlemskap
+section: om-oss
 ---
 
 ## Hvorfor delta?

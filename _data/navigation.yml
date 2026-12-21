@@ -1,24 +1,52 @@
-- title: Om oss
+- id: om-oss
+  title: Om IHE Norge
   url: /om-oss/
-  id: om-oss
-- title: Spesifikasjoner
+  description: Om organisasjonen, samarbeid og deltakelse.
+  children:
+  - title: Organisering
+    url: /om-oss/organisering/
+  - title: Internasjonalt samarbeid
+    url: /om-oss/internasjonalt/
+  - title: Medlemskap og deltakelse
+    url: /medlemskap/
+  - title: Kontakt
+    url: /kontakt/
+- id: spesifikasjoner
+  title: Profiler og spesifikasjoner
   url: /spesifikasjoner/
-  id: spesifikasjoner
-- title: Testing
-  url: /testing/
-  id: testing
-- title: IHE i praksis
+  description: Finn IHE-profiler, norske tilpasninger og europeisk arbeid.
+  children:
+  - title: Hva er IHE?
+    url: /spesifikasjoner/hva-er-ihe/
+  - title: Profilkatalog
+    url: /spesifikasjoner/katalog/
+  - title: Norske tilpasninger
+    url: /spesifikasjoner/norske-tilpasninger/
+  - title: IHE og EHDS
+    url: /ehds/
+- id: praksis
+  title: IHE i praksis
   url: /praksis/
-  id: praksis
-- title: IHE og EHDS
-  url: /ehds/
-  id: ehds
-- title: Medlemskap
-  url: /medlemskap/
-  id: medlemskap
-- title: Kunnskap og ressurser
-  url: /ressurser/
-  id: ressurser
-- title: Nyheter og arrangementer
+  description: Fra klinisk behov til implementering og testing.
+  children:
+  - title: Brukseksempler
+    url: /praksis/brukseksempler/
+  - title: Implementeringsveiledning
+    url: /praksis/implementering/
+  - title: Testing og Connectathon
+    url: /testing/
+  - title: Testverktøy og Gazelle
+    url: /praksis/gazelle/
+  - title: Kunnskap og ressurser
+    url: /ressurser/
+- id: nyheter
+  title: Aktuelt
   url: /nyheter/
-  id: nyheter
+  description: Nyheter og møteplasser i IHE-miljøet.
+  children:
+  - title: Nyheter
+    url: /nyheter/nyheter/
+  - title: Kommende arrangementer
+    url: /nyheter/kommende/
+  - title: Tidligere arrangementer
+    url: /nyheter/tidligere/

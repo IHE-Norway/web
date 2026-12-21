@@ -1,0 +1,8 @@
+---
+layout: article
+title: Nyheter
+description: Saker fra IHE Norge og IHE-miljøet.
+section: nyheter
+---
+
+{% for post in site.posts %}{% include list-row.html item=post %}{% else %}<p>Ingen nyheter ennå.</p>{% endfor %}

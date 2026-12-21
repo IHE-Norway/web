@@ -4,7 +4,7 @@ seo_description: "Les om hvordan IHE-integrasjonsprofiler kan støtte interopera
 layout: article
 title: "IHE og EHDS"
 description: "Internasjonal standardisering og interoperabilitet i Europa."
-section: ehds
+section: spesifikasjoner
 ---
 
 European Health Data Space (EHDS) er EUs rammeverk for bruk og utveksling av helsedata. IHE-profiler kan bidra til teknisk interoperabilitet ved å beskrive konkrete samhandlingsmønstre basert på etablerte standarder.
@@ -22,3 +22,6 @@ Hvilke profiler og versjoner som blir relevante for konkrete EHDS-krav, må avkl
 - [European Health Data Space – Europakommisjonen](https://health.ec.europa.eu/ehealth-digital-health-and-care/european-health-data-space-regulation-ehds_en)
 - [IHE Europe](https://www.ihe-europe.net/)
 - [IHE-profiler]({{ '/spesifikasjoner/' | relative_url }})
+
+## EURIDICE – felles europeiske spesifikasjoner
+IHE Europe og HL7 Europe samarbeider om implementerbare og testbare spesifikasjoner som kan foreslås brukt i EHDS. [EURIDICEs offisielle katalog](https://euridice.org/specifications/) omfatter EU Patient Summary, EU Medication Prescription and Dispense, EU Laboratory Report, EU Imaging Report, MADO, EU Hospital Discharge Report og EU Health Data API. Publiseringsstatus varierer; katalogen er autoritativ for status. EU-merket på IHE-profiler betyr relevans, ikke formell godkjenning eller at en profil alene oppfyller EHDS.

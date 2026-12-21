@@ -1,0 +1,15 @@
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign events = site.events | sort: "event_date" %}
+{% if include.mode == 'past' %}{% assign events = events | reverse %}{% endif %}
+{% assign shown = 0 %}
+{% for event in events %}
+  {% assign end_date = event.event_end | default: event.event_date | date: "%Y-%m-%d" %}
+  {% assign show = false %}
+  {% if include.mode == 'past' %}
+    {% if end_date < today %}{% assign show = true %}{% endif %}
+  {% else %}
+    {% if end_date >= today %}{% assign show = true %}{% endif %}
+  {% endif %}
+  {% if show %}{% include list-row.html item=event %}{% assign shown = shown | plus: 1 %}{% endif %}
+{% endfor %}
+{% if shown == 0 %}<p>Ingen arrangementer i denne oversikten.</p>{% endif %}

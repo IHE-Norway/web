@@ -627,3 +627,33 @@ ul,ol {
     scroll-behavior:auto;
   }
 }
+
+/* Shared four-category navigation */
+.main-nav { position:relative; gap:12px; }
+.nav-group { flex:1; min-width:0; }
+.nav-heading { display:flex; align-items:center; gap:6px; }
+.nav-heading > a { flex:1; font-size:1rem; }
+.submenu-toggle { min-width:44px; min-height:44px; border:1px solid var(--line); border-radius:6px; background:var(--tint); color:var(--primary); font-size:1.5rem; cursor:pointer; }
+.submenu-toggle[aria-expanded="true"] { background:var(--primary); color:white; }
+.submenu { padding:16px; background:#fff; border:1px solid var(--line); border-top:4px solid var(--accent); }
+.js .submenu { position:absolute; top:100%; left:0; right:0; z-index:20; box-shadow:0 12px 26px #33006622; padding:24px; }
+.submenu ul,.local-nav ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:12px 24px; }
+.submenu a { display:inline-block; padding:8px 0; }
+.local-nav { margin-bottom:28px; padding:16px; background:var(--tint); border-left:4px solid var(--accent); }
+.local-title { font-weight:700; }
+.local-nav a[aria-current="page"],.local-nav a.active { font-weight:700; text-decoration:underline; }
+.hero { background:var(--primary); color:white; }
+.hero h1,.hero .lead,.hero .eyebrow { color:white; }
+.hero .button { background:white; border-color:white; color:var(--primary); }
+.hero .button.secondary { color:white; background:transparent; }
+.hero .button:hover { background:var(--tint); color:var(--primary); }
+.home-cards { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.relevance.no { color:#713000; background:#ffead9; }
+.relevance.eu { color:#143d77; background:#e6efff; }
+.tag-stack { display:flex; gap:5px; flex-wrap:wrap; }
+.filters fieldset { border:0; padding:0; margin:0; }
+.filters legend { font-size:.88rem; font-weight:700; color:var(--primary); }
+.filters fieldset label { display:inline-flex; gap:6px; align-items:center; padding:6px; }
+.filters input[type="checkbox"] { width:20px; min-height:20px; }
+@media(max-width:1000px) { .home-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:780px) { .js .submenu { position:static; box-shadow:none; } .submenu ul { flex-direction:column; gap:0; } .home-cards { grid-template-columns:1fr; } .profile-row .tag-stack { grid-column:2; grid-row:1; justify-self:end; } }

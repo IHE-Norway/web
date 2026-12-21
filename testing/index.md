@@ -2,9 +2,9 @@
 seo_title: "Testing av interoperabilitet og IHE Connectathon"
 seo_description: "Slik kan virksomheter og leverandører forberede og gjennomføre interoperabilitetstesting med IHE-profiler, Connectathon og Gazelle."
 layout: article
-title: "Testing"
+title: "Testing og Connectathon"
 description: "Fra spesifikasjon til verifisert interoperabilitet."
-section: testing
+section: praksis
 ---
 
 ## Hva er en Connectathon?
@@ -25,3 +25,5 @@ Testresultater må tolkes ut fra hvilke profiler, aktører og versjoner som fakt
 - [IHE Europe](https://www.ihe-europe.net/) – informasjon om europeiske aktiviteter og Connectathon.
 - [Gazelle](https://gazelle.ihe.net/) – IHE-testplattform og ressurser.
 - [IHE Technical Frameworks](https://profiles.ihe.net/) – autoritative profilspesifikasjoner.
+
+Se [kommende arrangementer]({{ "/nyheter/kommende/" | relative_url }}).

@@ -2,11 +2,12 @@
 layout: default
 ---
 <div class="page-band"><div class="wrap">
-  <nav class="crumb" aria-label="Brødsmulesti"><a href="{{ '/' | relative_url }}">Forside</a> <span aria-hidden="true">/</span> {{ page.title | escape }}</nav>
+  <nav class="crumb" aria-label="Brødsmulesti"><a href="{{ '/' | relative_url }}">Forside</a> <span aria-hidden="true">/</span> {% assign group = site.data.navigation | where: "id", page.section | first %}{% if group and page.url != group.url %}<a href="{{ group.url | relative_url }}">{{ group.title | escape }}</a> / {% endif %}{{ page.title | escape }}</nav>
   <h1>{{ page.title | escape }}</h1>
   {% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
 </div></div>
 <article class="wrap article">
   {% if page.date %}<p class="meta">{{ page.date | date: "%d.%m.%Y" }}</p>{% endif %}
+  {% include local-nav.html %}
   {{ content }}
 </article>

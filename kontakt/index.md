@@ -1,10 +1,8 @@
 ---
 layout: article
-title: "Kontakt"
-description: "Kontaktinformasjon for IHE Norge."
-section: kontakt
+title: Kontakt
+description: Ta kontakt med IHE Norge.
+section: om-oss
 ---
 
-Bekreftet felles e-postadresse og kontaktpersoner legges inn før offisiell lansering.
-
-I mellomtiden er dette nettstedet en prototype uten innsendingsskjema.
+E-post: [post@ihe-norge.no](mailto:post@ihe-norge.no).

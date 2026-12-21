@@ -7,6 +7,7 @@ domain: ITI
 technology: SOAP
 description: "Dokumentdeling innenfor et samhandlingsdomene"
 source_url: "https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html"
+relevance: ["NO", "EU"]
 ---
 
 ## Hva beskriver XDS.b?
@@ -21,3 +22,7 @@ Når flere virksomheter har behov for å dele dokumenter med felles metadata og 
 
 - [MHD]({{ '/spesifikasjoner/mhd/' | relative_url }})
 - [XCA]({{ '/spesifikasjoner/xca/' | relative_url }})
+
+## Europeisk relevans
+
+Profilen er omtalt i [EURIDICEs spesifikasjonsoversikt](https://euridice.org/specifications/). For XDS.b er norsk dokumentdeling hovedbruksområdet i denne katalogen; EURIDICE omtaler den som et alternativ for dokumentdeling ved MADO. Se kilden for konkret rolle og gjeldende status.

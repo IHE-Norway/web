@@ -13,9 +13,9 @@ Alle filer i et offentlig repo er offentlige, også dokumentasjon ekskludert fra
 ## Mapper
 
 - _config.yml: Jekyll-innstillinger, samlinger, nettadresse.
-- _layouts: hovedmal, artikkel, profilmal.
+- _layouts: hovedmal, artikkel, kategorilandingsside, profilmal.
 - _includes: felles navigasjon og sidefot.
-- _data/navigation.yml: menyens rekkefølge og lenker.
+- _data/navigation.yml: fire hovedkategorier, undermenyer og landingskort.
 - _profiles: katalog for IHE-profiler (Markdown med metadata).
 - _posts: nyheter, navngitt YYYY-MM-DD-tittel.md.
 - _events: arrangementer (bruk layout: article, title, description, event_date: YYYY-MM-DD; event_end for flerdagersarrangementer).
@@ -50,3 +50,6 @@ Testen bruker `baseurl: "/web"` og alle interne lenker benytter Jekylls relative
 ## Søkemotoroptimalisering
 
 Prototypen er konfigurert med noindex. Ikke endre indexable før nettstedet er godkjent og riktig HTTPS-domene er på plass. Ved lansering må url og production_url samsvare. Se [SEO-veiledningen](docs/SEO.md) for lanseringssjekk, Search Console og automatiske kvalitetskontroller.
+
+## Gjeldende struktur
+Om IHE Norge · Profiler og spesifikasjoner · IHE i praksis · Aktuelt. Testing og Gazelle ligger under IHE i praksis. Se [nettstedkart](docs/NETTSTEDKART.md). Profilkatalogen har uavhengige NO/EU-merker; kontakt er post@ihe-norge.no. Testnettstedet forblir noindex.

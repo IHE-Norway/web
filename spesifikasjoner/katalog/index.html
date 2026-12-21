@@ -1,0 +1,17 @@
+---
+layout: article
+title: Profilkatalog
+description: Utvalgte IHE-profiler med norsk og europeisk relevans.
+section: spesifikasjoner
+---
+<p><strong>NO</strong> = norsk relevans. <strong>EU</strong> = relevans for europeisk samhandling, EHDS eller EURIDICE. En profil kan ha begge merker. Merkingen er en redaksjonell vurdering – ikke en bekreftelse på implementering eller regulatorisk godkjenning.</p>
+<div id="profile-controls" hidden class="filters">
+<div><label for="profile-search">Søk etter profil eller bruksområde</label><input id="profile-search" type="search" placeholder="F.eks. dokumentdeling"></div>
+<div><label for="profile-tech">Teknologi</label><select id="profile-tech"><option value="">Alle</option>{% assign technologies = site.profiles | map: "technology" | uniq | sort %}{% for technology in technologies %}<option value="{{ technology | escape }}">{{ technology | escape }}</option>{% endfor %}</select></div>
+<fieldset><legend>Relevans (ett eller begge)</legend><label><input type="checkbox" value="NO" data-relevance> NO</label><label><input type="checkbox" value="EU" data-relevance> EU</label></fieldset>
+</div>
+<p id="profile-count" class="meta" role="status">{{ site.profiles.size }} profiler</p>
+<div class="profile-grid">{% assign profiles = site.profiles | sort: 'short' %}{% for profile in profiles %}
+<a class="profile-row" href="{{ profile.url | relative_url }}" data-profile data-tech="{{ profile.technology | escape }}" data-tags="{{ profile.relevance | join: ' ' }}"><strong>{{ profile.short | escape }}</strong><div><h2>{{ profile.title | escape }}</h2><p>{{ profile.description | escape }}</p></div><span class="tag-stack">{% include relevance.html tags=profile.relevance %}</span></a>
+{% endfor %}</div>
+<p>Utvalget er foreløpig og skal faglig kvalitetssikres. <a href="https://profiles.ihe.net/">Fullstendige IHE Technical Frameworks</a>.</p>

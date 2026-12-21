@@ -31,7 +31,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Forside", "item": {{ home_url | jsonify }}},
     {% if page.collection == 'profiles' %}
-    {"@type": "ListItem", "position": 2, "name": "Spesifikasjoner", "item": {{ '/spesifikasjoner/' | absolute_url | jsonify }}},
+    {"@type": "ListItem", "position": 2, "name": "Profiler og spesifikasjoner", "item": {{ '/spesifikasjoner/' | absolute_url | jsonify }}},
     {"@type": "ListItem", "position": 3, "name": {{ page.short | jsonify }}, "item": {{ seo_url | jsonify }}}
     {% else %}
     {"@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": {{ seo_url | jsonify }}}

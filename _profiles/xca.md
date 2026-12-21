@@ -7,6 +7,7 @@ domain: ITI
 technology: SOAP
 description: "Dokumentdeling på tvers av samhandlingsdomener"
 source_url: "https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html"
+relevance: ["NO", "EU"]
 ---
 
 ## Hva beskriver XCA?

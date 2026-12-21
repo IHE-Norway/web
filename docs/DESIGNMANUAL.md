@@ -34,3 +34,6 @@ WCAG 2.1 AA som mål. Verifiser kontrast, alternativ tekst, tastaturfokus, zoom,
 
 ## Redaksjonell stil
 Bruk norsk bokmål, presise faguttrykk og forklar forkortelser ved første bruk. Lenke til autoritative kilder i stedet for å kopiere profiler. Merk illustrasjoner og status; unngå påstander om konkrete installasjoner, medlemsvilkår eller regelverkskrav uten verifisering.
+
+## Navigasjon og komponenter (21.12.2026)
+Fire hovedkategorier, generert fra _data/navigation.yml. Separat 44 px undermenyknapp, megameny på desktop og trekkspill på mobil. Forsiden har mørklilla hero og fire inngangskort; undersider har lokal navigasjon og brødsmuler. NO (varm) og EU (blå) er tekstmerker med uavhengig betydning, ikke statusmerker.

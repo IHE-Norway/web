@@ -14,3 +14,6 @@
 - Nye arrangementer hentes fra samlingen på forsiden og teknologifilteret fra profilmetadata. Nyhets- og arrangementsrader deler en mal.
 - Seks nettverksfrie Python-regresjonstester, YAML/front matter og JavaScript-syntaks er kontrollert lokalt. Testene kjøres også før lenkesjekken i GitHub Actions.
 - Full Jekyll-bygging og nettlesertest kan ikke kjøres lokalt i dette miljøet. GitHub Pages-bygg og manuell kontroll av publisert nettsted er fortsatt nødvendig. Faglig innhold, personvern og organisasjonsinformasjon er fortsatt utkast.
+
+## Strukturendring 21.12.2026
+Oppdatert meny og profilkatalog. Valider med SEO-workflow og kontroller undermeny, filtre og intern navigasjon på desktop/mobil. Tidligere kontrollresultater gjelder tidligere versjoner.

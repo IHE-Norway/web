@@ -1,0 +1,8 @@
+---
+layout: article
+---
+{{ content }}
+{% assign group = site.data.navigation | where: "id", page.section | first %}
+<div class="cards">
+{% for child in group.children %}<a class="card" href="{{ child.url | relative_url }}"><h2>{{ child.title | escape }}</h2><span>Les mer →</span></a>{% endfor %}
+</div>

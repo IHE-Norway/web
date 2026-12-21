@@ -1,0 +1,4 @@
+{% assign group = site.data.navigation | where: "id", page.section | first %}
+{% if group and page.url != group.url %}
+<nav class="local-nav" aria-label="I denne kategorien"><a class="local-title" href="{{ group.url | relative_url }}">{{ group.title | escape }}</a><ul>{% for child in group.children %}<li><a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% elsif page.collection == 'profiles' and child.url == '/spesifikasjoner/katalog/' %} class="active"{% endif %}>{{ child.title | escape }}</a></li>{% endfor %}</ul></nav>
+{% endif %}

@@ -4,7 +4,7 @@ seo_description: "Lær hva IHE er, hva integrasjonsprofiler, aktører og transak
 layout: article
 title: "Kunnskap og ressurser"
 description: "Et utgangspunkt for å forstå og ta i bruk IHE."
-section: ressurser
+section: praksis
 ---
 
 ## Hva er IHE?

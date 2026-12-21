@@ -7,7 +7,7 @@
 5. Kontroller at Pages-bygget lykkes og at endringen vises.
 
 ## Ny profil
-Kopier _profiles/mhd.md. Velg et unikt kort filnavn. Behold metadata title, short, domain, technology, description og source_url (offisiell kilde). Gi en kort forklaring, bruksområde og relaterte profiler. Menyen trenger ikke oppdateres.
+Kopier _profiles/mhd.md. Velg et unikt kort filnavn. Behold metadata title, short, domain, technology, description, relevance og source_url (offisiell kilde). Gi en kort forklaring, bruksområde og relaterte profiler. Menyen trenger ikke oppdateres.
 
 ## Nyhet
 Ny Markdown-fil i _posts med dato i filnavnet, f.eks. YYYY-MM-DD-tittel.md. Metadata med title og description. Bruk ekte publiseringsdato. Fjern prototypenyheten før offisiell lansering.
@@ -56,3 +56,6 @@ Se også [Lenkesjekker – drift og feilsøking (Word)](IHE_Norge_Lenkesjekker_D
 ## SEO og lansering
 
 Følg [SEO-veiledningen](SEO.md). Bruk unike, beskrivende titler og metabeskrivelser, eventuelt seo_title og seo_description i front matter. Prototypen er merket noindex; aktivering krever eksplisitt indexable: true og at url og production_url samsvarer på godkjent HTTPS-domene. Ikke send prototypens sitemap til søkemotorene. Kontroller SEO-workflowen ved endringer og deretter faktisk publiserte sider.
+
+## Struktur og profilrelevans
+Meny og kort styres i _data/navigation.yml. Nye profiler listes automatisk i Profilkatalog. Sett relevance: ["NO"], ["EU"] eller ["NO", "EU"] etter dokumentert relevans. EU inkluderer EURIDICE/EHDS; NO betyr norsk faglig relevans, ikke nødvendigvis produksjon. Oppgi konkret kilde og status i profilteksten. Ved datoendringer i _events/ må nettstedet bygges på nytt.
