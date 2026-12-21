@@ -6,9 +6,9 @@
   </div>
   <nav class="wrap main-nav" id="main-nav" aria-label="Hovedmeny">
     {% for item in site.data.navigation %}
-    <div class="nav-group">
-      <div class="nav-heading"><a href="{{ item.url | relative_url }}"{% if page.section == item.id %} class="active"{% endif %}{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a><button class="submenu-toggle" type="button" aria-label="Undermeny: {{ item.title | escape }}" aria-expanded="false" aria-controls="submenu-{{ item.id }}" hidden><span aria-hidden="true">⌄</span></button></div>
-      <div class="submenu" id="submenu-{{ item.id }}"><p>{{ item.description | escape }}</p><ul>{% for child in item.children %}<li><a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>{% endfor %}</ul></div>
+    <div class="nav-group"{% if page.section == item.id or page.url == item.url %} data-current="true"{% endif %}>
+      <div class="nav-heading"><a href="{{ item.url | relative_url }}"{% if page.section == item.id %} class="active"{% endif %}{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a><button class="submenu-toggle" type="button" aria-label="Undermeny: {{ item.title | escape }}" aria-expanded="false" aria-controls="submenu-{{ item.id }}" hidden><span class="nav-chevron" aria-hidden="true"></span></button></div>
+      <div class="submenu" id="submenu-{{ item.id }}"><div class="submenu-intro"><strong>{{ item.title | escape }}</strong><p>{{ item.description | escape }}</p></div><ul>{% for child in item.children %}<li><a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>{% endfor %}</ul></div>
     </div>
     {% endfor %}
   </nav>

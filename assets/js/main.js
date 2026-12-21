@@ -1,41 +1,59 @@
 (() => {
   const button = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#main-nav');
+  const toggles = [...document.querySelectorAll('.submenu-toggle')];
+
+  const setExpanded = (toggle, expanded) => {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.closest('.nav-group').classList.toggle('is-open', expanded);
+    if (panel) panel.hidden = !expanded;
+  };
+
+  const closeMenus = (except) => toggles.forEach(toggle => {
+    if (toggle !== except) setExpanded(toggle, false);
+  });
+
   if (button && nav) {
-    button.hidden = false;
     const mq = window.matchMedia('(max-width: 780px)');
-    const reset = () => { nav.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); };
+    const reset = () => {
+      closeMenus();
+      nav.classList.remove('open');
+      button.setAttribute('aria-expanded', 'false');
+    };
+    button.hidden = false;
     button.addEventListener('click', () => {
-      const open = nav.classList.toggle('open'); button.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && mq.matches && nav.classList.contains('open')) {
-        reset();
-        button.focus();
-      }
+      const open = nav.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+      if (!open) closeMenus();
     });
     if (mq.addEventListener) mq.addEventListener('change', reset);
     else if (mq.addListener) mq.addListener(reset);
     document.documentElement.classList.add('js');
-  }
-  const toggles = [...document.querySelectorAll('.submenu-toggle')];
-  const closeMenus = (except) => toggles.forEach(toggle => {
-    if (toggle !== except) { toggle.setAttribute('aria-expanded', 'false'); document.getElementById(toggle.getAttribute('aria-controls')).hidden = true; }
-  });
-  toggles.forEach(toggle => {
-    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
-    toggle.hidden = false; panel.hidden = true;
-    toggle.addEventListener('click', () => {
-      const opening = toggle.getAttribute('aria-expanded') !== 'true';
-      closeMenus(toggle); toggle.setAttribute('aria-expanded', String(opening)); panel.hidden = !opening;
+    toggles.forEach(toggle => {
+      setExpanded(toggle, false);
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        const opening = toggle.getAttribute('aria-expanded') !== 'true';
+        closeMenus(toggle);
+        setExpanded(toggle, opening);
+      });
     });
-  });
-  document.addEventListener('click', e => { if (!e.target.closest('.nav-group')) closeMenus(); });
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    const active = toggles.find(t => t.getAttribute('aria-expanded') === 'true');
-    if (active) { closeMenus(); active.focus(); }
-  });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.nav-group')) closeMenus();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const active = toggles.find(t => t.getAttribute('aria-expanded') === 'true');
+      if (active) {
+        closeMenus();
+        active.focus();
+      } else if (mq.matches && nav.classList.contains('open')) {
+        reset();
+        button.focus();
+      }
+    });
+  }
   const relevances = [...document.querySelectorAll('[data-relevance]')];
   const search = document.querySelector('#profile-search');
   const filter = document.querySelector('#profile-tech');
