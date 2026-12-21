@@ -4,7 +4,7 @@ short: XD-LAB
 domain: PaLM
 technology: CDA
 description: Utveksling av laboratorierapporter.
-source_url: "https://wiki.ihe.net/index.php/Sharing_Laboratory_Reports"
+source_url: "https://www.ihe.net/uploadedFiles/Documents/PaLM/IHE_PaLM_TF_Vol1.pdf#page=80"
 relevance:
 - 'NO'
 - EU
@@ -20,5 +20,5 @@ Profilen er omtalt i [EURIDICEs spesifikasjonsoversikt](https://euridice.org/spe
 
 ## Kilder
 
-- [IHE International: XD-LAB](https://wiki.ihe.net/index.php/Sharing_Laboratory_Reports)
+- [IHE International: XD-LAB](https://www.ihe.net/uploadedFiles/Documents/PaLM/IHE_PaLM_TF_Vol1.pdf#page=80)
 - [NHN: Pasientens prøvesvar, fra XML til FHIR](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/pasientens-proevesvar/pps-documentation/docs/mapping-xml-to-fhirmd/)

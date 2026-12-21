@@ -4,7 +4,7 @@ short: XDS-I.b
 domain: RAD
 technology: DICOM / SOAP
 description: Deling av bildediagnostisk informasjon på tvers av virksomheter.
-source_url: "https://wiki.ihe.net/index.php/Cross-enterprise_Document_Sharing_for_Imaging"
+source_url: "https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol1.pdf#page=182"
 relevance:
 - 'NO'
 - EU
@@ -20,6 +20,6 @@ Profilen er omtalt i [EURIDICEs spesifikasjonsoversikt](https://euridice.org/spe
 
 ## Kilder
 
-- [IHE International: XDS-I.b](https://wiki.ihe.net/index.php/Cross-enterprise_Document_Sharing_for_Imaging)
+- [IHE International: XDS-I.b](https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol1.pdf#page=182)
 - [Helsedirektoratet: målarkitektur, s. 59](https://www.helsedirektoratet.no/faglige-rad/malarkitektur-for-dokumentdeling/malarkitektur-for-dokumentdeling.pdf/_/attachment/inline/189c3c04-6baa-4007-90a5-fb49312d9e1e%3Ae327395240bcaadedde5a2daff935836ccb888b8/M%C3%A5larkitektur%20for%20dokumentdeling.pdf#page=59)
 - [NHN: Pasientens journaldokumenter](https://utviklerportal.nhn.no/no/informasjonstjenester/kjernejournal/pasientens-journaldokumenter)
