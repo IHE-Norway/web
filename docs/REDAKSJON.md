@@ -59,3 +59,7 @@ Følg [SEO-veiledningen](SEO.md). Bruk unike, beskrivende titler og metabeskrive
 
 ## Struktur og profilrelevans
 Meny og kort styres i _data/navigation.yml. Nye profiler listes automatisk i Profilkatalog. Sett relevance: ["NO"], ["EU"] eller ["NO", "EU"] etter dokumentert relevans. EU inkluderer EURIDICE/EHDS; NO betyr norsk faglig relevans, ikke nødvendigvis produksjon. Oppgi konkret kilde og status i profilteksten. Ved datoendringer i _events/ må nettstedet bygges på nytt.
+
+## Europeiske implementeringsguider
+
+Oppdater `_data/eu_guides.json` for tekst, lenker, relaterte profiler og forvaltningsansvar. Katalogen viser disse i egen seksjon med logoer. Kontroller forvaltningsansvar mot [EURIDICE](https://euridice.org/specifications/); ikke kopier publiseringsstatus som kan bli utdatert. Logoene er hentet fra EURIDICE og lagret lokalt i `assets/images/maintainers/`.

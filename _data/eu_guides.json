@@ -1,0 +1,217 @@
+{
+  "maintainers": {
+    "hl7-europe": {
+      "name": "HL7 Europe",
+      "url": "https://hl7.eu/"
+    },
+    "ihe-europe": {
+      "name": "IHE Europe",
+      "url": "https://www.ihe-europe.net/"
+    },
+    "ihe-international": {
+      "name": "IHE International",
+      "url": "https://www.ihe.net/"
+    }
+  },
+  "guides": [
+    {
+      "id": "patient-summary",
+      "title": "EU Patient Summary",
+      "description": "Pasientoppsummering",
+      "body": "Denne implementeringsguiden beskriver hvordan en europeisk pasientoppsummering kan uttrykkes som et FHIR-dokument. Den bygger på International Patient Summary og samler sentrale opplysninger som allergier, legemidler og helseproblemer, slik at helsepersonell kan få et raskt overblikk, også ved behandling i et annet land. I norsk sammenheng dokumenterer NHN et separat MyHealth@EU-utprøvingsgrensesnitt for pasientoppsummering fra Pasientens kritiske informasjon, uten at dette viser samsvar med den europeiske guiden.",
+      "owners": [
+        "hl7-europe"
+      ],
+      "related": [],
+      "sources": [
+        {
+          "label": "HL7 Europe: European Patient Summary",
+          "url": "https://hl7.eu/fhir/eps/introduction.html"
+        },
+        {
+          "label": "NHN: MyHealth@EU-pasientoppsummering",
+          "url": "https://utviklerportal.nhn.no/no/informasjonstjenester/kjernejournal/kritisk-informasjon/kritisk-info-fhir-api/hit-critical-information/docs/fhir-resources/patient-everything-myhealtheumd"
+        }
+      ]
+    },
+    {
+      "id": "medication",
+      "title": "EU Medication Prescription and Dispense",
+      "description": "Forskrivning og utlevering av legemidler",
+      "body": "Denne europeiske guiden beskriver hvordan opplysninger om forskrivning og utlevering av legemidler uttrykkes med HL7 FHIR. Den skiller mellom det som er forskrevet, og det som faktisk er utlevert, slik at systemene kan knytte utleveringen til riktig resept. Guiden er utviklet i samarbeid med IHE Pharmacy; i Norge beskriver NHN Sentral forskrivningsmodul som en del av den norske e-reseptkjeden, ikke som en implementering av denne guiden.",
+      "owners": [
+        "hl7-europe"
+      ],
+      "related": [
+        {
+          "path": "/spesifikasjoner/mpd/",
+          "label": "MPD"
+        }
+      ],
+      "sources": [
+        {
+          "label": "HL7 Europe: Medication Prescription and Dispense",
+          "url": "https://hl7.eu/fhir/mpd/"
+        },
+        {
+          "label": "NHN: Sentral forskrivningsmodul",
+          "url": "https://utviklerportal.nhn.no/informasjonstjenester/sentral-forskrivningsmodul/introduction-sfm"
+        }
+      ]
+    },
+    {
+      "id": "laboratory",
+      "title": "EU Laboratory Report",
+      "description": "Laboratoriesvar",
+      "body": "Laboratory Report beskriver hvordan laboratoriesvar skal struktureres i HL7 FHIR i en europeisk sammenheng. Guiden dekker blant annet klinisk biokjemi, hematologi og mikrobiologi og legger til rette for at rapporten både kan leses som et dokument og behandles som strukturerte data. Pasientens prøvesvar viser hvordan prøvesvar kan gjøres tilgjengelige via FHIR i Norge, med en egen profil for den norske tjenesten.",
+      "owners": [
+        "hl7-europe"
+      ],
+      "related": [
+        {
+          "path": "/spesifikasjoner/xd-lab/",
+          "label": "XD-LAB"
+        }
+      ],
+      "sources": [
+        {
+          "label": "HL7 Europe: Laboratory Report",
+          "url": "https://www.hl7.eu/fhir/laboratory/index.html"
+        },
+        {
+          "label": "NHN: Pasientens prøvesvar, API",
+          "url": "https://utviklerportal.nhn.no/no/informasjonstjenester/kjernejournal/pasientens-proevesvar/pps-documentation/docs/getting-startedmd"
+        }
+      ]
+    },
+    {
+      "id": "imaging-report",
+      "title": "EU Imaging Report",
+      "description": "Bildediagnostiske svar",
+      "body": "Imaging Report beskriver hvordan et bildediagnostisk svar kan representeres i HL7 FHIR for europeisk samhandling. Guiden gir en felles struktur for blant annet klinisk kontekst, funn og konklusjon, med referanse til den aktuelle bildestudien. Den beskriver selve svarrapporten; tilgang til de underliggende DICOM-bildene er et eget samhandlingsbehov som dekkes av Imaging Manifest and Access.",
+      "owners": [
+        "hl7-europe",
+        "ihe-europe"
+      ],
+      "related": [
+        {
+          "path": "/spesifikasjoner/idr/",
+          "label": "IDR"
+        }
+      ],
+      "sources": [
+        {
+          "label": "HL7 Europe: Imaging Report",
+          "url": "https://hl7.eu/fhir/imaging/en/"
+        },
+        {
+          "label": "IHE Europe: Imaging Manifest and Access",
+          "url": "https://www.ihe-europe.net/specifications/europe"
+        }
+      ]
+    },
+    {
+      "id": "imaging-manifest",
+      "title": "Manifest-based Access to DICOM Objects (MADO) – europeiske tillegg",
+      "description": "Tilgang til bildestudier",
+      "body": "Denne guiden bygger på IHE-profilen MADO og legger til europeiske føringer for hvordan et bildemanifest skal beskrive en bildestudie og hvor bildene kan hentes. Manifestet kan finnes gjennom et dokumentdelingsgrensesnitt, mens DICOM-bildene hentes separat med WADO-RS. Der Imaging Report formidler radiologens vurdering, gir manifestet mottakeren en vei til de underliggende bildene.",
+      "owners": [
+        "ihe-international"
+      ],
+      "related": [
+        {
+          "path": "/spesifikasjoner/mado/",
+          "label": "MADO"
+        },
+        {
+          "path": "/spesifikasjoner/mhd/",
+          "label": "MHD"
+        },
+        {
+          "path": "/spesifikasjoner/mhdx/",
+          "label": "MHDS"
+        },
+        {
+          "path": "/spesifikasjoner/xds/",
+          "label": "XDS.b"
+        },
+        {
+          "path": "/spesifikasjoner/xds-i/",
+          "label": "XDS-I.b"
+        }
+      ],
+      "sources": [
+        {
+          "label": "IHE Europe: europeiske spesifikasjoner",
+          "url": "https://www.ihe-europe.net/specifications/europe"
+        },
+        {
+          "label": "HL7 Europe: Imaging Manifest and Access",
+          "url": "https://hl7.eu/fhir/imaging-manifest/1.0.0-ballot/en/"
+        }
+      ]
+    },
+    {
+      "id": "hospital-discharge",
+      "title": "EU Hospital Discharge Report",
+      "description": "Epikrise",
+      "body": "Hospital Discharge Report beskriver innholdet og strukturen i en sykehusepikrise som FHIR-dokument. Den dekker blant annet innleggelsen, behandlingen, legemiddelopplysninger og planlagt oppfølging etter utskrivning, men fastsetter ikke hvordan dokumentet skal transporteres. Epikriser inngår allerede som dokumenttype i Pasientens journaldokumenter; det er ikke i seg selv en innføring av den europeiske innholdsguiden.",
+      "owners": [
+        "hl7-europe"
+      ],
+      "related": [],
+      "sources": [
+        {
+          "label": "HL7 Europe: Hospital Discharge Report",
+          "url": "https://hl7.eu/fhir/hdr/"
+        },
+        {
+          "label": "NHN: Pasientens journaldokumenter",
+          "url": "https://utviklerportal.nhn.no/no/informasjonstjenester/kjernejournal/pasientens-journaldokumenter"
+        }
+      ]
+    },
+    {
+      "id": "health-data-api",
+      "title": "EU Health Data API",
+      "description": "Grensesnitt for tilgang til helsedata",
+      "body": "EU Health Data API beskriver FHIR-baserte grensesnitt for tilgang til helsedata i en EHDS-sammenheng. Den kombinerer MHD for dokumentutveksling, PDQm for pasientsøk, International Patient Access for tilgang til enkeltressurser og SMART Backend Services for systemtilgang. API-guiden beskriver hvordan data gjøres tilgjengelige, mens de enkelte innholdsguidene beskriver hva for eksempel en epikrise eller laboratoriesvarrapport skal inneholde.",
+      "owners": [
+        "hl7-europe",
+        "ihe-europe"
+      ],
+      "related": [
+        {
+          "path": "/spesifikasjoner/mhd/",
+          "label": "MHD"
+        },
+        {
+          "path": "/spesifikasjoner/iua/",
+          "label": "IUA"
+        },
+        {
+          "path": "/spesifikasjoner/pdqm/",
+          "label": "PDQm"
+        },
+        {
+          "path": "/spesifikasjoner/qedm/",
+          "label": "QEDm"
+        },
+        {
+          "path": "/spesifikasjoner/mado/",
+          "label": "MADO"
+        }
+      ],
+      "sources": [
+        {
+          "label": "IHE Europe: EU Health Data API",
+          "url": "https://www.ihe-europe.net/specifications/europe"
+        },
+        {
+          "label": "HL7 Europe: EU Health Data API",
+          "url": "https://hl7.eu/fhir/health-data-api/1.0.0-ballot/en/"
+        }
+      ]
+    }
+  ]
+}

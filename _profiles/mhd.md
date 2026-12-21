@@ -10,13 +10,9 @@ source_url: "https://profiles.ihe.net/ITI/MHD/"
 relevance: ["NO", "EU"]
 ---
 
-## Hva beskriver MHD?
+## Om profilen
 
-MHD gir et standardisert, FHIR-basert grensesnitt for å publisere, finne og hente dokumenter. Profilen kan brukes som grensesnitt mot ulike dokumentdelingsarkitekturer.
-
-## Når er profilen aktuell?
-
-Når klienter trenger et enklere HTTP-basert grensesnitt for dokumentdeling, for eksempel i applikasjoner, portaler eller integrasjoner. MHD er ikke begrenset til mobile enheter.
+MHD bruker HL7 FHIR og REST til å dele, søke etter og hente helsedokumenter. En klient kan søke i dokumentmetadata og hente selve dokumentet når det trengs. Profilen kan brukes som et FHIR-grensesnitt mot eksisterende dokumentinfrastruktur, for eksempel XDS.b og XCA, og er ikke begrenset til mobilapper. REST-API-et for Pasientens journaldokumenter støtter flere MHD-transaksjoner.
 
 ## Relevante profiler
 
@@ -26,3 +22,11 @@ Når klienter trenger et enklere HTTP-basert grensesnitt for dokumentdeling, for
 ## Europeisk relevans
 
 Profilen er omtalt i [EURIDICEs spesifikasjonsoversikt](https://euridice.org/specifications/). Se kilden for konkret rolle og gjeldende status.
+
+
+Se også [den europeiske implementeringsguiden]({{ '/spesifikasjoner/katalog/#health-data-api' | relative_url }}).
+
+## Kilder
+
+- [IHE International: MHD](https://profiles.ihe.net/ITI/MHD/)
+- [NHN: PJD REST-API](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/pasientens-journaldokumenter/rest-api/docs/integrationmd)

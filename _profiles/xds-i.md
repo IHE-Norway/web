@@ -4,18 +4,22 @@ short: XDS-I.b
 domain: RAD
 technology: DICOM / SOAP
 description: Deling av bildediagnostisk informasjon på tvers av virksomheter.
-source_url: https://profiles.ihe.net/
+source_url: "https://wiki.ihe.net/index.php/Cross-enterprise_Document_Sharing_for_Imaging"
 relevance:
 - 'NO'
 - EU
 ---
 
-## Bruksområde
+## Om profilen
 
-Deling av bildediagnostisk informasjon på tvers av virksomheter.
-
-Se IHE Technical Frameworks for gjeldende krav, versjoner og status.
+XDS-I.b utvider XDS.b slik at virksomheter i et samarbeidsområde kan dele bildestudier, diagnostiske rapporter og andre bildediagnostiske objekter. For en bildestudie deles et manifest som peker til aktuelle DICOM-objekter, slik at mottakeren kan hente bildene når de trengs. Norsk målarkitektur for dokumentdeling omtaler XDS-I for bildedeling; det er noe annet enn tilgang til selve radiologibeskrivelsen i Pasientens journaldokumenter.
 
 ## Europeisk relevans
 
 Profilen er omtalt i [EURIDICEs spesifikasjonsoversikt](https://euridice.org/specifications/). Se kilden for konkret rolle og gjeldende status.
+
+## Kilder
+
+- [IHE International: XDS-I.b](https://wiki.ihe.net/index.php/Cross-enterprise_Document_Sharing_for_Imaging)
+- [Helsedirektoratet: målarkitektur, s. 59](https://www.helsedirektoratet.no/faglige-rad/malarkitektur-for-dokumentdeling/malarkitektur-for-dokumentdeling.pdf/_/attachment/inline/189c3c04-6baa-4007-90a5-fb49312d9e1e%3Ae327395240bcaadedde5a2daff935836ccb888b8/M%C3%A5larkitektur%20for%20dokumentdeling.pdf#page=59)
+- [NHN: Pasientens journaldokumenter](https://utviklerportal.nhn.no/no/informasjonstjenester/kjernejournal/pasientens-journaldokumenter)

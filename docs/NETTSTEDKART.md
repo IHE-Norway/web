@@ -27,14 +27,14 @@ Fire hovedkategorier. Nettadresser er relative til testnettstedet https://ihe-no
 
 ## Profilkatalog – generert fra samlingen
 - ATNA (`/spesifikasjoner/atna/`) – NO, EU
-- BALP (`/spesifikasjoner/balp/`) – EU
+- BALP (`/spesifikasjoner/balp/`) – NO, EU
 - BPPC (`/spesifikasjoner/bpd/`) – NO
 - IDR (`/spesifikasjoner/idr/`) – EU
 - IUA (`/spesifikasjoner/iua/`) – NO, EU
 - MADO (`/spesifikasjoner/mado/`) – EU
 - mCSD (`/spesifikasjoner/mcsd/`) – EU
 - MHD (`/spesifikasjoner/mhd/`) – NO, EU
-- MHDS (`/spesifikasjoner/mhdx/`) – EU
+- MHDS (`/spesifikasjoner/mhdx/`) – NO, EU
 - MPD (`/spesifikasjoner/mpd/`) – EU
 - NPFS (`/spesifikasjoner/npfs/`) – EU
 - PDQ (`/spesifikasjoner/pdq/`) – NO
@@ -49,6 +49,15 @@ Fire hovedkategorier. Nettadresser er relative til testnettstedet https://ihe-no
 - XDS-I.b (`/spesifikasjoner/xds-i/`) – NO, EU
 - XDS.b (`/spesifikasjoner/xds/`) – NO, EU
 - XUA (`/spesifikasjoner/xua/`) – NO
+
+## Europeiske implementeringsguider – egen seksjon på profilkatalogen
+- EU Patient Summary (`/spesifikasjoner/katalog/#patient-summary`) – HL7 Europe
+- EU Medication Prescription and Dispense (`/spesifikasjoner/katalog/#medication`) – HL7 Europe
+- EU Laboratory Report (`/spesifikasjoner/katalog/#laboratory`) – HL7 Europe
+- EU Imaging Report (`/spesifikasjoner/katalog/#imaging-report`) – HL7 Europe og IHE Europe
+- Manifest-based Access to DICOM Objects (MADO) – europeiske tillegg (`/spesifikasjoner/katalog/#imaging-manifest`) – IHE International
+- EU Hospital Discharge Report (`/spesifikasjoner/katalog/#hospital-discharge`) – HL7 Europe
+- EU Health Data API (`/spesifikasjoner/katalog/#health-data-api`) – HL7 Europe og IHE Europe
 
 ## Nyheter, arrangementer og sidefot
 - Nyhetsartikler fra `_posts/` med datobasert URL. Gjeldende: `/nyheter/2026/12/17/nettsted-prototype/` (prototypenyhet, fjernes før lansering).

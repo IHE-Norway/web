@@ -37,3 +37,7 @@ Bruk norsk bokmål, presise faguttrykk og forklar forkortelser ved første bruk.
 
 ## Navigasjon og komponenter (21.12.2026)
 Fire hovedkategorier, generert fra _data/navigation.yml. Kategoritekst og tydelig chevron står samlet på én visuell menyflate uten ramme rundt pilen. Teksten går til landingssiden; chevronen åpner undermenyen med et separat treffområde på minst 44 × 48 px. Aktiv og åpen kategori markeres med lilla understrek og lys bakgrunn ved interaksjon. Megamenyen har en kategoriintroduksjon og to kolonner med lenker på desktop; mobil har trekkspill. Forsiden har mørklilla hero og fire inngangskort; undersider har lokal navigasjon og brødsmuler. NO (varm) og EU (blå) er tekstmerker med uavhengig betydning, ikke statusmerker.
+
+## Forvaltningsansvar for europeiske guider
+
+Bruk originale organisasjonslogoer med uendret sideforhold og alternativ tekst. «Forvaltes av» står over logoene; logoene erstatter ikke NO/EU-relevansmerking av IHE-profiler. Europeiske guider skal være tydelig adskilt fra internasjonale IHE-profiler, på samme katalogside.
