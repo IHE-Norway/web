@@ -15,6 +15,7 @@ Fire hovedkategorier. Nettadresser er relative til testnettstedet https://ihe-no
     - IHE og EHDS (`/ehds/`)
   - **IHE i praksis** (`/praksis/`)
     - Brukseksempler (`/praksis/brukseksempler/`)
+      - Pasientens journaldokumenter (`/praksis/pasientens-journaldokumenter/`)
     - Implementeringsveiledning (`/praksis/implementering/`)
     - Testing og Connectathon (`/testing/`)
     - Testverktøy og Gazelle (`/praksis/gazelle/`)
@@ -23,7 +24,6 @@ Fire hovedkategorier. Nettadresser er relative til testnettstedet https://ihe-no
     - Nyheter (`/nyheter/nyheter/`)
     - Kommende arrangementer (`/nyheter/kommende/`)
     - Tidligere arrangementer (`/nyheter/tidligere/`)
-      - Pasientens journaldokumenter: `/praksis/pasientens-journaldokumenter/` (under Brukseksempler)
 
 ## Profilkatalog – generert fra samlingen
 - ATNA (`/spesifikasjoner/atna/`) – NO, EU
@@ -51,9 +51,9 @@ Fire hovedkategorier. Nettadresser er relative til testnettstedet https://ihe-no
 - XUA (`/spesifikasjoner/xua/`) – NO
 
 ## Nyheter, arrangementer og sidefot
-- Nyhetsartikler fra `_posts/` med datobasert URL.
-- Arrangementer fra `_events/` med dato og automatisk fordeling på kommende/tidligere ved bygg.
-- Kontakt, personvern, tilgjengelighet; teknisk 404-side.
+- Nyhetsartikler fra `_posts/` med datobasert URL. Gjeldende: `/nyheter/2026/12/17/nettsted-prototype/` (prototypenyhet, fjernes før lansering).
+- Arrangementer fra `_events/` med dato og automatisk fordeling på kommende/tidligere ved bygg. Gjeldende: `/nyheter/arrangementer/connectathon-2027/`.
+- Sidefot: `/kontakt/`, `/personvern/`, `/tilgjengelighet/`. Teknisk side: `/404.html`.
 - Maskinlesbart nettstedkart genereres automatisk som `sitemap.xml`.
 
 ## Navigasjon
