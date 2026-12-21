@@ -36,8 +36,14 @@ WCAG 2.1 AA som mål. Verifiser kontrast, alternativ tekst, tastaturfokus, zoom,
 Bruk norsk bokmål, presise faguttrykk og forklar forkortelser ved første bruk. Lenke til autoritative kilder i stedet for å kopiere profiler. Merk illustrasjoner og status; unngå påstander om konkrete installasjoner, medlemsvilkår eller regelverkskrav uten verifisering.
 
 ## Navigasjon og komponenter (21.12.2026)
-Fire hovedkategorier, generert fra _data/navigation.yml. Kategoritekst og tydelig chevron står samlet på én visuell menyflate uten ramme rundt pilen. Teksten går til landingssiden; chevronen åpner undermenyen med et separat treffområde på minst 44 × 48 px. Aktiv og åpen kategori markeres med lilla understrek og lys bakgrunn ved interaksjon. Megamenyen har en kategoriintroduksjon og to kolonner med lenker på desktop; mobil har trekkspill. Forsiden har mørklilla hero og fire inngangskort; undersider har lokal navigasjon og brødsmuler. NO (varm) og EU (blå) er tekstmerker med uavhengig betydning, ikke statusmerker.
+Fire hovedkategorier, generert fra _data/navigation.yml. Kategoritekst og tydelig chevron står samlet på én visuell menyflate uten ramme rundt pilen. Teksten går til landingssiden; chevronen åpner undermenyen med et separat treffområde på minst 44 × 48 px. Aktiv og åpen kategori markeres med lilla understrek og lys bakgrunn ved interaksjon. Megamenyen har en kategoriintroduksjon og to kolonner med lenker på desktop; mobil har trekkspill. Forsiden har en lys hero med klinisk illustrasjonsfoto, kompakt samhandlingsdiagram og fire inngangskort; undersider har lokal navigasjon og brødsmuler. NO (varm) og EU (blå) er tekstmerker med uavhengig betydning, ikke statusmerker.
 
 ## Forvaltningsansvar for europeiske guider
 
 Bruk originale organisasjonslogoer med uendret sideforhold og alternativ tekst. «Forvaltes av» står over logoene; logoene erstatter ikke NO/EU-relevansmerking av IHE-profiler. Europeiske guider skal være tydelig adskilt fra internasjonale IHE-profiler, på samme katalogside.
+
+## Forside og illustrasjonsfoto
+
+Forsiden bruker en lys, todelt komposisjon, med hovedbudskap og handlingslenker til venstre. Ett KI-generert illustrasjonsfoto vises til høyre med diskret synlig merking. Fotoet viser fiktive helsepersonell, ikke en dokumentert norsk virksomhet. Bildet er generert med ChatGPT, 21.12.2026, lagret lokalt i WebP-format og skal ikke fremstilles som et virkelig pasient- eller personalsituasjonsfoto. Bruksgrunnlag: [OpenAIs europeiske bruksvilkår](https://openai.com/policies/eu-terms-of-use/) og [retningslinjer for kreditering](https://openai.com/brand/). Kontroller lisens og nødvendige tillatelser ved utskifting med eksterne fotografier.
+
+«Fra standard til samhandling» plasseres under bildet, som en horisontal HTML/CSS-figur. På smal skjerm går flyten vertikalt. Tekst, navigasjon og diagram skal ikke være innbakt i bildefilen. Oransje brukes som aksent, med mørk tekst på oransje primærknapp. Følg samme hierarki ved senere designendringer. Ingen ekstra JavaScript eller eksterne bildeavhengigheter.

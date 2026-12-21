@@ -4,17 +4,34 @@ seo_description: "IHE Norge samler helsevirksomheter, leverandører og fagmiljø
 layout: default
 title: Forside
 ---
-<section class="hero">
-<div class="wrap hero-inner">
-  <div><p class="eyebrow">Interoperabilitet i helse- og omsorgstjenesten</p><h1>Bedre samhandling<br class="desktop-break"> i helsetjenesten</h1><p class="lead">IHE Norge samler fagmiljøer og leverandører for å fremme praktisk bruk av interoperabilitetsstandarder.</p>
-  <div class="actions"><a class="button" href="{{ '/spesifikasjoner/katalog/' | relative_url }}">Utforsk IHE-profiler →</a><a class="button secondary" href="{{ '/medlemskap/' | relative_url }}">Bli med i IHE Norge</a></div></div>
-  <div class="hero-graphic" aria-label="Standarder og IHE-profiler bidrar til samhandling mellom aktører">
-    <div class="diagram-title">Fra standard til samhandling</div>
-    <div class="diagram-standards"><span>HL7</span><span>DICOM</span><span>ISO</span></div><div class="diagram-line"></div>
-    <div class="diagram-main">IHE-integrasjonsprofiler</div><div class="diagram-line"></div>
-    <div class="diagram-end"><span>Helsevirksomheter</span><span>Leverandører</span></div>
+<section class="hero" aria-labelledby="home-title">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Interoperabilitet i helse- og omsorgstjenesten</p>
+      <h1 id="home-title">Bedre samhandling<br class="desktop-break"> i helsetjenesten</h1>
+      <p class="lead">IHE Norge samler fagmiljøer og leverandører for å fremme praktisk bruk av interoperabilitetsstandarder.</p>
+      <div class="actions">
+        <a class="button" href="{{ '/spesifikasjoner/katalog/' | relative_url }}">Utforsk IHE-profiler →</a>
+        <a class="button secondary" href="{{ '/medlemskap/' | relative_url }}">Bli med i IHE Norge</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <figure class="hero-photo">
+        <img src="{{ '/assets/images/klinisk-samhandling.webp' | relative_url }}" width="1400" height="700" alt="Illustrasjon av to helsepersonell som samarbeider om informasjon på et nettbrett" fetchpriority="high" decoding="async">
+        <figcaption>KI-generert illustrasjonsfoto</figcaption>
+      </figure>
+      <figure class="hero-graphic">
+        <figcaption class="diagram-title">Fra standard til samhandling</figcaption>
+        <div class="diagram-flow" role="group" aria-label="HL7, DICOM og ISO-standarder brukes i IHE-integrasjonsprofiler som støtter samhandling mellom helsevirksomheter, leverandører og helsepersonell.">
+          <ul class="diagram-standards" aria-label="Standarder"><li>HL7</li><li>DICOM</li><li>ISO</li></ul>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <div class="diagram-main">IHE-integrasjonsprofiler</div>
+          <span class="diagram-arrow" aria-hidden="true">→</span>
+          <ul class="diagram-end" aria-label="Aktører"><li>Helsevirksomheter</li><li>Leverandører</li><li>Helsepersonell</li></ul>
+        </div>
+      </figure>
+    </div>
   </div>
-</div>
 </section>
 <section class="wrap section">
 <h2>Finn det du trenger</h2>
