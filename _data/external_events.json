@@ -1,54 +1,77 @@
 {
+  "items": [
+    {
+      "event_date": "2026-11-25",
+      "event_end": "2026-11-25",
+      "event_end_time": "",
+      "event_time": "",
+      "external_url": "https://www.ihe-europe.net/IHE_Europe_Webinars",
+      "id": "ihe:building a sustainable ehds euridice update november 2026:2026-11-25",
+      "source": "IHE Europe",
+      "title": "Building a Sustainable EHDS: EURIDICE Update November 2026",
+      "venue": "Nettbasert"
+    },
+    {
+      "event_date": "2027-04-05",
+      "event_end": "2027-04-09",
+      "event_end_time": "",
+      "event_time": "",
+      "external_url": "https://euridice.org/event/hl7-europe-working-group-meeting/",
+      "id": "euridice:715-1806883200-1807315199@euridice.org",
+      "source": "EURIDICE",
+      "title": "HL7 Europe Working Group Meeting",
+      "venue": "Warsaw, Warsaw, Poland"
+    },
+    {
+      "editorial_url": "/nyheter/arrangementer/connectathon-2027/",
+      "event_date": "2027-04-19",
+      "event_end": "2027-04-23",
+      "event_end_time": "",
+      "event_time": "",
+      "external_url": "https://euridice.org/event/ihe-europe-connectathon-week-2027/",
+      "id": "euridice:483-1808092800-1808524799@euridice.org",
+      "source": "EURIDICE",
+      "title": "IHE-Europe Connectathon Week 2027",
+      "venue": "Fokkler Terminal, Binckhorstlaan 249, The Hague, 2516 BB, Netherlands"
+    }
+  ],
   "sources": {
     "EURIDICE": [
       {
-        "id": "seed:hl7-2027",
-        "title": "HL7 Europe Working Group Meeting",
         "event_date": "2027-04-05",
         "event_end": "2027-04-09",
-        "event_time": "",
         "event_end_time": "",
-        "venue": "Warsaw, Poland",
+        "event_time": "",
+        "external_url": "https://euridice.org/event/hl7-europe-working-group-meeting/",
+        "id": "euridice:715-1806883200-1807315199@euridice.org",
         "source": "EURIDICE",
-        "external_url": "https://euridice.org/event/hl7-europe-working-group-meeting/"
+        "title": "HL7 Europe Working Group Meeting",
+        "venue": "Warsaw, Warsaw, Poland"
       },
       {
-        "id": "seed:connectathon-2027",
-        "title": "IHE-Europe Connectathon Week 2027",
         "event_date": "2027-04-19",
         "event_end": "2027-04-23",
-        "event_time": "",
         "event_end_time": "",
-        "venue": "Fokker Terminal, The Hague, Netherlands",
+        "event_time": "",
+        "external_url": "https://euridice.org/event/ihe-europe-connectathon-week-2027/",
+        "id": "euridice:483-1808092800-1808524799@euridice.org",
         "source": "EURIDICE",
-        "external_url": "https://euridice.org/event/ihe-europe-connectathon-week-2027/"
+        "title": "IHE-Europe Connectathon Week 2027",
+        "venue": "Fokkler Terminal, Binckhorstlaan 249, The Hague, 2516 BB, Netherlands"
       }
     ],
-    "IHE Europe": []
-  },
-  "items": [
-    {
-      "id": "seed:hl7-2027",
-      "title": "HL7 Europe Working Group Meeting",
-      "event_date": "2027-04-05",
-      "event_end": "2027-04-09",
-      "event_time": "",
-      "event_end_time": "",
-      "venue": "Warsaw, Poland",
-      "source": "EURIDICE",
-      "external_url": "https://euridice.org/event/hl7-europe-working-group-meeting/"
-    },
-    {
-      "id": "seed:connectathon-2027",
-      "title": "IHE-Europe Connectathon Week 2027",
-      "event_date": "2027-04-19",
-      "event_end": "2027-04-23",
-      "event_time": "",
-      "event_end_time": "",
-      "venue": "Fokker Terminal, The Hague, Netherlands",
-      "source": "EURIDICE",
-      "external_url": "https://euridice.org/event/ihe-europe-connectathon-week-2027/",
-      "editorial_url": "/nyheter/arrangementer/connectathon-2027/"
-    }
-  ]
+    "IHE Europe": [
+      {
+        "event_date": "2026-11-25",
+        "event_end": "2026-11-25",
+        "event_end_time": "",
+        "event_time": "",
+        "external_url": "https://www.ihe-europe.net/IHE_Europe_Webinars",
+        "id": "ihe:building a sustainable ehds euridice update november 2026:2026-11-25",
+        "source": "IHE Europe",
+        "title": "Building a Sustainable EHDS: EURIDICE Update November 2026",
+        "venue": "Nettbasert"
+      }
+    ]
+  }
 }
