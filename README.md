@@ -22,15 +22,22 @@ Alle filer i et offentlig repo er offentlige, også dokumentasjon ekskludert fra
 - assets: CSS, JavaScript, logoer.
 - om-oss, spesifikasjoner, testing, praksis, ehds, medlemskap, ressurser, nyheter: innhold.
 - docs: designmanual, redaksjonell veiledning, driftsveiledning og validering. Ikke med i bygget.
-- scripts: lenkesjekk, Gmail-rapport og lokale regresjonstester. Ikke med i bygget.
+- scripts: lenkesjekk, profilvakt, Gmail-varsling og lokale regresjonstester. Ikke med i bygget.
+- _data/profile_status.json: godkjente status-, versjons- og datometadata fra profilvakten.
 
 ## Redaktører
 
 Åpne en Markdown-fil på GitHub, klikk blyanten, rediger teksten under metadatafeltet, og opprett pull request for faglig kontroll. Etter godkjenning flettes endringen til main. Nye profiler og nyheter listes automatisk. Se docs/REDAKSJON.md.
 
+## Automatisk vedlikehold
+
+- Lenkesjekken kontrollerer eksterne lenker ukentlig og sender rapport til post@ihe-norge.no. Se [redaksjonell veiledning](docs/REDAKSJON.md#automatisk-lenkesjekk).
+- Profilvakten kontrollerer publikasjonsstatus for eksisterende IHE-profiler og europeiske implementeringsguider hver mandag. Nye funn foreslås i en pull request og varsles på e-post; ingen endringer publiseres uten manuell godkjenning. Se [Profilvakt – drift og feilsøking](docs/PROFILVAKT.md).
+- Begge bruker GitHub Actions og samme Gmail API-oppsett. Ingen separat server er nødvendig.
+
 ## Lokal utvikling (frivillig)
 
-Med Ruby/Bundler installert: `bundle install`, deretter `bundle exec jekyll serve`. Åpne adressen terminalen oppgir. Gemfile bruker GitHub Pages-kompatible avhengigheter. Kjør Python-testene fra repoets rot med `python3 -m unittest discover -s scripts -p "test_*.py"`; testene sender ikke e-post eller gjør nettverkskall.
+Med Ruby/Bundler installert: `bundle install`, deretter `bundle exec jekyll serve`. Åpne adressen terminalen oppgir. Gemfile bruker GitHub Pages-kompatible avhengigheter. Kjør Python-testene fra repoets rot med `python3 -m unittest discover -s scripts -p "test_*.py"`; testene sender ikke e-post eller gjør nettverkskall. Profilvaktens egne tester kjøres med `python3 -m unittest discover -s scripts -p "profilecheck_tests.py"` etter installasjon av `lxml==6.1.1`.
 
 ## Før lansering
 

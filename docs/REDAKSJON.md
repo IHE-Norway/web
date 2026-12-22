@@ -53,6 +53,18 @@ Ikke legg nøkler eller tokens i kode, logger eller chat. Hvis konfigurasjon man
 
 Se også [Lenkesjekker – drift og feilsøking (Word)](IHE_Norge_Lenkesjekker_Drift_og_feilsoking.docx) for fullstendig driftsveiledning, oppsett og feilhistorikk.
 
+## Automatisk profilvakt
+
+Profilvakten følger offisielle kilder for IHE-profilene og de europeiske implementeringsguidene som allerede er i katalogen. Den sjekker publikasjonsstatus, versjon og dato når kildene gir entydige opplysninger. Dette reduserer behovet for manuell kildekontroll, men erstatter ikke faglig vurdering.
+
+- Kjøres hver mandag kl. 07.37 norsk vintertid / 08.37 sommertid (planlagt 06.37 UTC) og manuelt under [Actions → Profilvakt – IHE Norge](https://github.com/IHE-Norway/web/actions/workflows/profilecheck.yml).
+- Nye endringsforslag, kildeusikkerhet og feil varsles til post@ihe-norge.no via samme Gmail API som lenkesjekken. Ingen e-post ved feilfri kontroll uten endringer.
+- Åpne foreslått pull request, les rapporten og kontroller endringene under **Files changed**. Sammenhold med kildene og vurder om tilhørende fagtekst må oppdateres.
+- Godkjenn med **Merge pull request → Confirm merge** først etter faglig kontroll. Avvis med **Close pull request** hvis forslaget ikke skal brukes. Ikke aktiver automatisk merge.
+- Kontroller etter sammenslåing at Pages-bygget lykkes og at statusen vises i katalogen. Automatikken endrer bare `_data/profile_status.json`, ikke fagtekst, NO/EU-merking eller hvilke profiler som presenteres.
+
+Se [Profilvakt – drift og feilsøking](PROFILVAKT.md) for kildegrunnlag, oppsett, kjørelogg og feilhåndtering.
+
 ## SEO og lansering
 
 Følg [SEO-veiledningen](SEO.md). Bruk unike, beskrivende titler og metabeskrivelser, eventuelt seo_title og seo_description i front matter. Prototypen er merket noindex; aktivering krever eksplisitt indexable: true og at url og production_url samsvarer på godkjent HTTPS-domene. Ikke send prototypens sitemap til søkemotorene. Kontroller SEO-workflowen ved endringer og deretter faktisk publiserte sider.
