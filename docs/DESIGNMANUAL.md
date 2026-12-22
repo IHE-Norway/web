@@ -59,3 +59,9 @@ Originalkilder for logofiler:
 - [Helse Sør-Øst RHF](https://www.helse-sorost.no/om-oss/media/logo-og-profilprogram) – RGB, PNG.
 - [Norsk helsenett SF](https://www.nhn.no/om-oss/presse) – RGB, mørkegrønn, SVG fra offisiell logopakke.
 - [Helsedirektoratet](https://www.helsedirektoratet.no/om-oss/visuell-profil) – norsk fargelogo, SVG fra offisiell logopakke.
+
+## Internasjonalt samarbeid
+
+Tre organisasjonskort velger innhold for IHE International, IHE Europe eller IHE Norge. Originale logoer som allerede finnes i repositoriet gjenbrukes på hvit bakgrunn. Radioknapper med tilknyttede etiketter og synlig tastaturfokus styrer panelene med CSS; faglige oversikter bruker `details`/`summary`. Ingen ekstra JavaScript eller eksterne biblioteker. På små skjermer vises kortene vertikalt.
+
+Internasjonale domener, komiteer og arbeidsgrupper ligger under IHE International; europeiske Task Forces og PRISM EHDS under IHE Europe, med EURIDICE som felles IHE Europe/HL7 Europe-initiativ forankret i PRISM. Bruk direkte lenker til offisielle komitésider for oppdatert informasjon om deltakere, møter, status og arbeidsplaner. Ved endringer i organisasjonenes struktur kan navn og navigasjonslenker revideres; lenkesjekkeren fanger opp brutte lenker, ikke faglige endringer.
