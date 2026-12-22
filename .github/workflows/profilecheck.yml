@@ -1,0 +1,105 @@
+name: Profilvakt – IHE Norge
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 6 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/profilecheck.yml'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: ihe-profilecheck
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Installer parser
+        run: python3 -m pip install lxml==6.1.1
+      - name: Test profilvakten
+        run: python3 -m unittest discover -s scripts -p "profilecheck_tests.py"
+      - name: Kontroller offisielle kilder
+        id: scan
+        run: |
+          python3 scripts/profilecheck.py
+          python3 - <<'PY'
+          import json, os
+          r=json.load(open("profilecheck-result.json"))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              for key,value in r.items(): out.write(f"{key}={value}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
+              out.write("## Profilvakt\n\n" + open("profilecheck-report.txt").read())
+          PY
+      - name: Opprett forslag til godkjenning (ingen automatisk merge)
+        id: propose
+        if: steps.scan.outputs.changes != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINGERPRINT: ${{ steps.scan.outputs.fingerprint }}
+        run: |
+          set -euo pipefail
+          [[ "$FINGERPRINT" =~ ^[0-9a-f]{16}$ ]]
+          base_revision="$(git log -1 --format=%h -- _data/profile_status.json)"
+          [[ "$base_revision" =~ ^[0-9a-f]+$ ]]
+          branch="automation/profile-status-$FINGERPRINT-$base_revision"
+          existing="$(gh pr list --state all --head "$branch" --base main --json url,state --jq '.[0] // empty')"
+          if [[ -n "$existing" ]]; then
+            url="$(jq -r .url <<<"$existing")"
+            status="$(jq -r .state <<<"$existing")"
+            echo "url=$url" >> "$GITHUB_OUTPUT"
+            echo "Tidligere forslag: $url ($status)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Never overwrite a review branch or push to main.
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            git fetch origin "refs/heads/$branch"
+            git show FETCH_HEAD:_data/profile_status.json | cmp - _data/profile_status.json
+          else
+            git switch -c "$branch"
+            git add -- _data/profile_status.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Foreslå oppdatert profilstatus"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          {
+            echo "## Forslag til profilstatus"
+            echo
+            echo "Dette er et automatisk forslag. Kontroller kildene og vurder om redaksjonell tekst må oppdateres før du godkjenner og merger. Ikke aktiver auto-merge."
+            echo
+            echo '~~~text'
+            cat profilecheck-report.txt
+            echo '~~~'
+          } > profilecheck-pr.md
+          url="$(gh pr create --base main --head "$branch" --title "Profilvakt: foreslåtte metadataendringer" --body-file profilecheck-pr.md)"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "new_pr=true" >> "$GITHUB_OUTPUT"
+          echo "Forslag til godkjenning: $url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Lagre rapport
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: profilvakt-rapport
+          path: |
+            profilecheck-report.txt
+            profilecheck-result.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Varsle ved ny endring, usikker kilde eller feil
+        if: always() && (failure() || steps.propose.outputs.new_pr == 'true' || steps.scan.outputs.warnings != '0')
+        env:
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+          GMAIL_FROM: ${{ secrets.GMAIL_FROM }}
+          PROFILE_PR_URL: ${{ steps.propose.outputs.url }}
+        run: python3 scripts/profilecheck_mail.py

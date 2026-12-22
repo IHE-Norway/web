@@ -8,6 +8,12 @@ layout: default
 </div></div>
 <div class="wrap article with-aside"><article>{% include local-nav.html %}{{ content }}</article><aside class="info-panel">
 <h2>Om profilen</h2><p>{% include relevance.html tags=page.relevance %}</p><dl><dt>Domene</dt><dd>{{ page.domain | escape }}</dd><dt>Teknologi</dt><dd>{{ page.technology | escape }}</dd><dt>Bruksområde</dt><dd>{{ page.description | escape }}</dd></dl>
-<a class="button" href="{{ page.source_url | escape }}">Offisiell IHE-kilde →</a>
+{% assign status_id = page.path | split: '/' | last | remove: '.md' %}
+{% assign metadata = site.data.profile_status.ihe[status_id] %}
+{% if metadata.status %}
+<dl><dt>Publikasjonsstatus (IHE)</dt><dd>{{ metadata.status | escape }}</dd>{% if metadata.version %}<dt>Versjon</dt><dd>{{ metadata.version | escape }}</dd>{% endif %}{% if metadata.date %}<dt>Publisert/revidert</dt><dd>{{ metadata.date | escape }}</dd>{% endif %}</dl>
+<p class="meta"><a href="{{ metadata.source | escape }}">Kilde til status</a>{% if metadata.version_url %} · <a href="{{ metadata.version_url | escape }}">Publisert versjon</a>{% endif %}</p>
+{% endif %}
+<a class="button" href="{{ metadata.publication | default: page.source_url | escape }}">Offisiell IHE-kilde →</a>
 <p class="meta">Norsk sammendrag til faglig godkjenning. Se kilden for gjeldende versjon og status.</p>
 </aside></div>

@@ -6,3 +6,6 @@ vendor/
 .DS_Store
 __pycache__/
 *.py[cod]
+profilecheck-report.txt
+profilecheck-result.json
+profilecheck-pr.md

@@ -14,7 +14,8 @@ section: spesifikasjoner
 </div>
 <p id="profile-count" class="meta" role="status">{{ site.profiles.size }} profiler</p>
 <div class="profile-grid">{% assign profiles = site.profiles | sort: 'short' %}{% for profile in profiles %}
-<a class="profile-row" href="{{ profile.url | relative_url }}" data-profile data-tech="{{ profile.technology | escape }}" data-tags="{{ profile.relevance | join: ' ' }}"><strong>{{ profile.short | escape }}</strong><div><h2>{{ profile.title | escape }}</h2><p>{{ profile.description | escape }}</p></div><span class="tag-stack">{% include relevance.html tags=profile.relevance %}</span></a>
+{% assign status_id = profile.path | split: '/' | last | remove: '.md' %}{% assign metadata = site.data.profile_status.ihe[status_id] %}
+<a class="profile-row" href="{{ profile.url | relative_url }}" data-profile data-tech="{{ profile.technology | escape }}" data-tags="{{ profile.relevance | join: ' ' }}"><strong>{{ profile.short | escape }}</strong><div><h2>{{ profile.title | escape }}</h2><p>{{ profile.description | escape }}</p>{% if metadata.status %}<p class="meta">{{ metadata.status | escape }}{% if metadata.version %} · {{ metadata.version | escape }}{% endif %}</p>{% endif %}</div><span class="tag-stack">{% include relevance.html tags=profile.relevance %}</span></a>
 {% endfor %}</div>
 <p>Utvalget er foreløpig og skal faglig kvalitetssikres. <a href="https://profiles.ihe.net/">Fullstendige IHE Technical Frameworks</a>.</p>
 
@@ -22,9 +23,12 @@ section: spesifikasjoner
 <h2 id="eu-guider">Europeiske implementeringsguider</h2>
 <p>Spesifikasjoner fra EURIDICE-samarbeidet mellom IHE Europe og HL7 Europe. Se <a href="https://euridice.org/specifications/">EURIDICEs katalog</a> for gjeldende status og forvaltningsansvar. Guidene er ikke i seg selv vedtatte EHDS-krav.</p>
 {% for guide in site.data.eu_guides.guides %}
+{% assign metadata = site.data.profile_status.eu[guide.id] %}
 <details class="eu-guide" id="{{ guide.id | escape }}">
-<summary><span class="eu-guide-title"><strong>{{ guide.title | escape }}</strong><span>{{ guide.description | escape }}</span></span><span class="guide-maintainers"><span class="maintainer-label">Forvaltes av</span><span class="maintainer-logos">{% for key in guide.owners %}{% assign owner = site.data.eu_guides.maintainers[key] %}{% assign logo = '/assets/images/maintainers/' | append: key | append: '.png' %}<img src="{{ logo | relative_url }}" alt="{{ owner.name | escape }}" title="{{ owner.name | escape }}" width="64" height="44" loading="lazy">{% endfor %}</span></span><span class="guide-chevron" aria-hidden="true">⌄</span></summary>
+<summary><span class="eu-guide-title"><strong>{{ guide.title | escape }}</strong><span>{{ guide.description | escape }}</span>{% if metadata.status %}<span>EURIDICE: {{ metadata.status | escape }}</span>{% endif %}</span><span class="guide-maintainers"><span class="maintainer-label">Forvaltes av</span><span class="maintainer-logos">{% for key in guide.owners %}{% assign owner = site.data.eu_guides.maintainers[key] %}{% assign logo = '/assets/images/maintainers/' | append: key | append: '.png' %}<img src="{{ logo | relative_url }}" alt="{{ owner.name | escape }}" title="{{ owner.name | escape }}" width="64" height="44" loading="lazy">{% endfor %}</span></span><span class="guide-chevron" aria-hidden="true">⌄</span></summary>
 <div class="eu-guide-body"><p>{{ guide.body | escape }}</p>
+{% if metadata.status %}<p class="meta"><strong>EURIDICE-status:</strong> {{ metadata.status | escape }} · <a href="{{ metadata.source | escape }}">Kilde</a></p>{% endif %}
+{% if metadata.version %}<p class="meta"><strong>FHIR-pakke:</strong> {{ metadata.version | escape }} ({{ metadata.package_status | escape }}){% if metadata.date %} · {{ metadata.date | escape }}{% endif %}{% if metadata.version_url %} · <a href="{{ metadata.version_url | escape }}">Publisert versjon</a>{% endif %}</p>{% endif %}
 {% if guide.related.size > 0 %}<p><strong>Relaterte IHE-profiler:</strong> {% for profile in guide.related %}<a href="{{ profile.path | relative_url }}">{{ profile.label | escape }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
 <ul>{% for source in guide.sources %}<li><a href="{{ source.url | escape }}">{{ source.label | escape }}</a></li>{% endfor %}</ul></div>
 </details>
