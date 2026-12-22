@@ -897,16 +897,18 @@ ul,ol {
   display:flex;
   align-items:center;
   justify-content:center;
-  text-align:center;
-  min-height:88px;
+  min-height:104px;
   padding:16px;
   background:var(--paper);
   border:1px solid var(--line);
   border-radius:var(--radius);
-  color:var(--primary);
-  font-weight:700;
-  line-height:1.3;
-  overflow-wrap:anywhere;
+}
+
+.board-organizations img {
+  width:100%;
+  max-width:225px;
+  height:54px;
+  object-fit:contain;
 }
 
 @media(max-width:700px) {

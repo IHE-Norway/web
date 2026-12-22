@@ -19,12 +19,12 @@ Gjennom tilknytningen til IHE Europe og IHE International skal foreningen også 
   <h2 id="board-heading">Representert i styret</h2>
   <p>IHE Norge er etablert med et styre med representanter fra alle de fire regionale helseforetakene, Norsk helsenett og Helsedirektoratet.</p>
   <ul class="board-organizations" role="list">
-    <li>Helse Nord RHF</li>
-    <li>Helse Midt-Norge RHF</li>
-    <li>Helse Vest RHF</li>
-    <li>Helse Sør-Øst RHF</li>
-    <li>Norsk helsenett SF</li>
-    <li>Helsedirektoratet</li>
+    <li><img src="{{ '/assets/img/board/helse-nord.png' | relative_url }}" alt="Helse Nord RHF" loading="lazy" decoding="async"></li>
+    <li><img src="{{ '/assets/img/board/helse-midt.png' | relative_url }}" alt="Helse Midt-Norge RHF" loading="lazy" decoding="async"></li>
+    <li><img src="{{ '/assets/img/board/helse-vest.png' | relative_url }}" alt="Helse Vest RHF" loading="lazy" decoding="async"></li>
+    <li><img src="{{ '/assets/img/board/helse-sor-ost.png' | relative_url }}" alt="Helse Sør-Øst RHF" loading="lazy" decoding="async"></li>
+    <li><img src="{{ '/assets/img/board/norsk-helsenett.svg' | relative_url }}" alt="Norsk helsenett SF" loading="lazy" decoding="async"></li>
+    <li><img src="{{ '/assets/img/board/helsedirektoratet.svg' | relative_url }}" alt="Helsedirektoratet" loading="lazy" decoding="async"></li>
   </ul>
 </section>
 

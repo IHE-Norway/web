@@ -47,3 +47,15 @@ Bruk originale organisasjonslogoer med uendret sideforhold og alternativ tekst. 
 Forsiden bruker en lys, todelt komposisjon, med hovedbudskap og handlingslenker til venstre. Ett KI-generert illustrasjonsfoto vises til høyre med diskret synlig merking. Fotoet viser fiktive helsepersonell, ikke en dokumentert norsk virksomhet. Bildet er generert med ChatGPT, 21.12.2026, lagret lokalt i WebP-format og skal ikke fremstilles som et virkelig pasient- eller personalsituasjonsfoto. Bruksgrunnlag: [OpenAIs europeiske bruksvilkår](https://openai.com/policies/eu-terms-of-use/) og [retningslinjer for kreditering](https://openai.com/brand/). Kontroller lisens og nødvendige tillatelser ved utskifting med eksterne fotografier.
 
 «Fra standard til samhandling» plasseres under bildet, som en horisontal HTML/CSS-figur. På smal skjerm går flyten vertikalt. Tekst, navigasjon og diagram skal ikke være innbakt i bildefilen. Oransje brukes som aksent, med mørk tekst på oransje primærknapp. Følg samme hierarki ved senere designendringer. Ingen ekstra JavaScript eller eksterne bildeavhengigheter.
+
+## Virksomheter representert i styret
+
+Logobruk avklart med prosjektansvarlig 22.12.2026. Bruk originale fargelogoer i en nøytral, hvit rute med luft rundt og uendret sideforhold. Alternativ tekst angir virksomhetens fulle navn. Logoene er lagret under `assets/img/board/` og viser styrerepresentasjon, ikke et selvstendig godkjennings- eller sertifiseringsmerke.
+
+Originalkilder for logofiler:
+- [Helse Nord RHF](https://www.helse-nord.no/om-oss/logo-og-profil) – bokmål, RGB, PNG.
+- [Helse Midt-Norge RHF](https://www.helse-midt.no/om-oss/profil) – RGB, PNG.
+- [Helse Vest RHF](https://www.helse-vest.no/om-oss/logo-og-profilprogram/) – RGB, PNG.
+- [Helse Sør-Øst RHF](https://www.helse-sorost.no/om-oss/media/logo-og-profilprogram) – RGB, PNG.
+- [Norsk helsenett SF](https://www.nhn.no/om-oss/presse) – RGB, mørkegrønn, SVG fra offisiell logopakke.
+- [Helsedirektoratet](https://www.helsedirektoratet.no/om-oss/visuell-profil) – norsk fargelogo, SVG fra offisiell logopakke.
