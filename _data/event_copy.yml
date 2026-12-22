@@ -1,0 +1,37 @@
+# Norwegian editorial summaries, separate from automatically imported date/venue data.
+months: [jan., feb., mars, apr., mai, juni, juli, aug., sep., okt., nov., des.]
+events:
+  "https://euridice.org/event/hl7-europe-working-group-meeting/":
+    year: "2027"
+    title: HL7 Europe Working Group Meeting
+    type: Arbeidsmøte
+    logo: hl7-europe.png
+    logo_alt: HL7 Europe
+    description: "Fem dager med arbeid på europeiske FHIR-implementeringsguider og EHDS, kombinert med faglige verksteder, erfaringsutveksling og praktisk testing. Møtet samler standardiseringseksperter, helseaktører og leverandører for å videreutvikle løsninger for europeisk samhandling."
+    source_url: "https://hl7europe.org/hl7-europe-working-group-meeting-warsaw-2027/"
+  "https://euridice.org/event/ihe-europe-connectathon-week-2027/":
+    title: IHE Europe Connectathon Week 2027
+    type: Testing og konferanse
+    logo: ihe-europe.png
+    logo_alt: IHE Europe
+    description: "En møteplass for leverandører, helsevirksomheter og fagmiljøer som vil teste samhandling mellom helsesystemer. Uken kombinerer praktisk testing av IHE-profiler med konferansen Experience Days, demonstrasjoner og faglige diskusjoner om blant annet EHDS."
+    source_url: "https://connectathon.ihe-europe.net/node/325"
+series:
+  working_group:
+    type: Arbeidsmøte
+    logo: hl7-europe.png
+    logo_alt: HL7 Europe
+    description: "HL7 Europes arbeidsmøter samler fagmiljøer til spesifikasjonsarbeid, praktiske øvelser og erfaringsutveksling om europeiske FHIR-implementeringsguider."
+    source_url: "https://hl7.eu/wgm/"
+  connectathon:
+    type: Testing
+    logo: ihe-europe.png
+    logo_alt: IHE Europe
+    description: "Connectathon er en praktisk testarena der leverandører og fagmiljøer verifiserer samhandling mellom systemer ved hjelp av IHE-profiler."
+    source_url: "https://connectathon.ihe-europe.net/"
+  webinar:
+    type: Webinar
+    logo: ihe-europe.png
+    logo_alt: IHE Europe
+    description: "IHE Europes webinarserie deler erfaringer fra samhandlingsprosjekter og viser hvordan IHE-metodikken kan anvendes i praksis."
+    source_url: "https://www.ihe-europe.net/IHE_Europe_Webinars"

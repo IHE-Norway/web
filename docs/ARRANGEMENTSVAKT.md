@@ -10,7 +10,7 @@
 
 Eksisterende norske og redaksjonelle arrangementer i `_events/` påvirkes ikke. Eksterne arrangementer ligger i `_data/external_events.json` og vises i samme kronologiske oversikt, på forsiden og i tidligere arrangementer. Kilde merkes, og titler lenker til arrangørens side. Kun metadata importeres, ikke tredjeparts artikler, bilder eller presentasjoner. Eksterne arrangementer med samme dato og tilsvarende tittel slås sammen med EURIDICE først; Connectathon 2027 har også lenke til den redaksjonelle artikkelen. Dobbeltsjekk ved større tittel- eller datoendringer på tvers av kildene.
 
-EURIDICE-arrangementer som er registrert beholdes som historikk når datoen er passert (dette bekrefter ikke at arrangementet faktisk ble gjennomført). IHE Europes HTML-annonser kan inneholde utdaterte datoer; bare kommende eller pågående webinarer vises fra denne kilden. Bruk det offisielle webinararkivet for tidligere webinarer. et kommende arrangement som forsvinner fra en vellykket kildekontroll fjernes. Ved kildefeil beholdes siste kjente data for den kilden. Automatikken kan ikke tolke alle avlysninger eller endringer som ikke finnes i kildenes metadata. Gjentakelsesregler i iCal krever manuell oppfølging. Nye metadata publiseres uten PR; dette gjelder bare arrangementer, ikke profilvakten.
+EURIDICE-arrangementer som er registrert beholdes som historikk når datoen er passert (dette bekrefter ikke at arrangementet faktisk ble gjennomført). IHE Europes HTML-annonser kan inneholde utdaterte datoer; bare kommende eller pågående webinarer vises fra denne kilden. Bruk det offisielle webinararkivet for tidligere webinarer. Et kommende arrangement som forsvinner fra en vellykket kildekontroll fjernes. Ved kildefeil beholdes siste kjente data for den kilden. Automatikken kan ikke tolke alle avlysninger eller endringer som ikke finnes i kildenes metadata. Gjentakelsesregler i iCal krever manuell oppfølging. Nye metadata publiseres uten PR; dette gjelder bare arrangementer, ikke profilvakten.
 
 ## Teknisk drift
 
@@ -18,7 +18,8 @@ EURIDICE-arrangementer som er registrert beholdes som historikk når datoen er p
 - `scripts/eventwatch.py`: henter og validerer kilder og oppdaterer datafilen per kilde.
 - `scripts/eventwatch_tests.py`: nettverksfrie regresjonstester.
 - `scripts/eventwatch_mail.py`: feilvarsling til post@ihe-norge.no med samme Gmail API-secrets som lenkesjekker og profilvakt.
-- `_includes/event-list.html`, `_includes/list-row.html`, `index.html`: viser metadata.
+- `_includes/event-list.html`, `_includes/event-card.html`, `_includes/list-row.html`, `index.html`: viser metadata.
+- `_data/event_copy.yml`: korte norske, kildebaserte redaksjonelle omtaler og gjenbrukbare serieomtaler, holdt separat fra automatisk datafil. For arrangementer uten spesifikk omtale brukes en generell forklaring av kjent arrangementstype dersom tilgjengelig. Nye, unike arrangementsbeskrivelser oversettes ikke automatisk. Dato, sted og status forvaltes fortsatt av arrangementsvakten.
 
 Workflowen bruker GitHub Actions-token med contents: write og pages: write. Den committer bare den genererte datafilen ved endringer. Den ber deretter om et nytt Pages-bygg med Pages REST API, også ved uendret kalender, slik at datoavhengige lister oppdateres. Første API-kall er verifisert: GitHub returnerte status queued. Ved senere overgang til egendefinert Pages-workflow må denne byggeforespørselen erstattes av tilsvarende bygg/deploy.
 

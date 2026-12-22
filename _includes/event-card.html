@@ -1,0 +1,63 @@
+{% assign listing = include.item %}
+{% assign editorial = nil %}
+{% if listing.external_url %}
+  {% assign editorial = site.data.event_copy.events[listing.external_url] %}
+  {% if editorial.year %}
+    {% assign event_year = listing.event_date | date: '%Y' %}
+    {% if editorial.year != event_year %}{% assign editorial = nil %}{% endif %}
+  {% endif %}
+{% endif %}
+{% assign event_title_lower = listing.title | downcase %}
+{% unless editorial %}
+  {% if event_title_lower contains 'working group meeting' and event_title_lower contains 'hl7 europe' %}
+    {% assign editorial = site.data.event_copy.series.working_group %}
+  {% elsif event_title_lower contains 'connectathon' and event_title_lower contains 'ihe' %}
+    {% assign editorial = site.data.event_copy.series.connectathon %}
+  {% elsif listing.source == 'IHE Europe' %}
+    {% assign editorial = site.data.event_copy.series.webinar %}
+  {% endif %}
+{% endunless %}
+{% assign start_month = listing.event_date | date: '%m' | minus: 1 %}
+{% assign start_year = listing.event_date | date: '%Y' %}
+{% assign end_date = listing.event_end | default: listing.event_date %}
+{% assign end_month = end_date | date: '%m' | minus: 1 %}
+{% assign end_year = end_date | date: '%Y' %}
+{% assign start_day = listing.event_date | date: '%d' | plus: 0 %}
+{% assign end_day = end_date | date: '%d' | plus: 0 %}
+{% assign event_link = listing.external_url | default: listing.url %}
+{% assign display_venue = listing.venue | replace: 'Warsaw, Warsaw, Poland', 'Warszawa, Polen' | replace: 'Fokkler Terminal', 'Fokker Terminal' | replace: 'The Hague', 'Haag' | replace: 'Netherlands', 'Nederland' %}
+{% unless display_venue and display_venue != '' %}
+  {% capture display_venue %}{{ listing.event_venue }}{% if listing.event_city %}{% if listing.event_venue %}, {% endif %}{{ listing.event_city }}{% endif %}{% endcapture %}
+{% endunless %}
+<article class="event-card">
+  <div class="event-date" aria-label="Fra {{ listing.event_date | date: '%d.%m.%Y' }}{% if end_date != listing.event_date %} til {{ end_date | date: '%d.%m.%Y' }}{% endif %}">
+    <span class="event-date-month">{{ site.data.event_copy.months[start_month] }}</span>
+    <span class="event-date-days">{{ start_day }}{% if end_date != listing.event_date and start_month == end_month and start_year == end_year %}–{{ end_day }}{% endif %}</span>
+    <span class="event-date-year">{{ start_year }}</span>
+    {% if start_month != end_month or start_year != end_year %}<span class="event-date-until">til {{ end_day }}. {{ site.data.event_copy.months[end_month] }} {{ end_year }}</span>{% endif %}
+  </div>
+  <div class="event-content">
+    <div class="event-card-top">
+      <div class="event-card-heading">
+        {% if editorial.type %}<p class="event-type">{{ editorial.type | escape }}</p>{% endif %}
+        <h2><a href="{% if listing.external_url %}{{ event_link | escape }}{% else %}{{ event_link | relative_url }}{% endif %}">{{ editorial.title | default: listing.title | escape }}</a></h2>
+      </div>
+      {% if editorial.logo %}<img class="event-logo" src="{{ '/assets/images/maintainers/' | append: editorial.logo | relative_url }}" alt="{{ editorial.logo_alt | escape }}" width="94" height="52" loading="lazy">{% endif %}
+    </div>
+    {% if display_venue != '' or listing.event_time and listing.event_time != '' %}
+      <p class="event-location">{% if display_venue != '' %}{{ display_venue | escape }}{% endif %}{% if listing.event_time and listing.event_time != '' %}{% if display_venue != '' %} · {% endif %}{{ listing.event_time | escape }}{% if listing.event_end_time and listing.event_end_time != '' %}–{{ listing.event_end_time | escape }}{% endif %} (norsk tid){% endif %}</p>
+    {% endif %}
+    {% assign overview = listing.description | default: editorial.description %}
+    {% if overview and overview != '' %}<p class="event-summary">{{ overview | escape }}</p>{% endif %}
+    <div class="event-card-actions">
+      {% if listing.external_url %}
+        <a class="event-primary-link" href="{{ event_link | escape }}">Mer informasjon <span aria-hidden="true">↗</span></a>
+      {% else %}
+        <a class="event-primary-link" href="{{ event_link | relative_url }}">Les mer <span aria-hidden="true">→</span></a>
+      {% endif %}
+      {% if listing.editorial_url %}<a href="{{ listing.editorial_url | relative_url }}">Om Connectathon</a>{% endif %}
+      {% if editorial.source_url and editorial.source_url != listing.external_url %}<a href="{{ editorial.source_url | escape }}">Arrangørens nettsted <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+    {% if listing.source %}<p class="event-source">Kilde: {{ listing.source | escape }}</p>{% endif %}
+  </div>
+</article>
