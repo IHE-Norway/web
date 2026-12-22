@@ -41,18 +41,6 @@ title: Forside
 </section>
 <section class="tint"><div class="wrap section split"><div><h2>IHE og europeisk samhandling</h2><p>Utforsk sammenhengen mellom IHE, internasjonale standarder og arbeidet med European Health Data Space (EHDS).</p><a class="text-link" href="{{ '/ehds/' | relative_url }}">Les mer om IHE og EHDS →</a></div><div><h2>Et felles fagmiljø</h2><p>For virksomheter, myndigheter, leverandører og fagpersoner som vil bidra til bedre samhandling.</p><a class="text-link" href="{{ '/medlemskap/' | relative_url }}">Medlemskap og deltakelse →</a></div></div></section>
 <section class="wrap section"><div class="section-top"><h2>Nyheter og arrangementer</h2><a href="{{ '/nyheter/' | relative_url }}">Se alle →</a></div>
-{% assign editorial_urls = site.data.external_events.items | map: 'editorial_url' | compact %}
-{% assign events = site.events | concat: site.data.external_events.items | sort: 'event_date' %}
-{% assign today = site.time | date: "%Y-%m-%d" %}
-{% assign shown_events = 0 %}
-{% for event in events %}
-  {% assign end_date = event.event_end | default: event.event_date | date: "%Y-%m-%d" %}
-  {% if end_date >= today and shown_events < 2 %}
-  {% unless event.url and editorial_urls contains event.url %}
-    {% include list-row.html item=event %}
-    {% assign shown_events = shown_events | plus: 1 %}
-  {% endunless %}
-  {% endif %}
-{% endfor %}
-{% for post in site.posts limit:3 %}{% include list-row.html item=post %}{% else %}{% if shown_events == 0 %}<p>Ingen nyheter eller kommende arrangementer er publisert ennå.</p>{% endif %}{% endfor %}
+{% include event-list.html mode="upcoming" limit=2 heading="h3" %}
+{% for post in site.posts limit:3 %}{% include list-row.html item=post %}{% endfor %}
 </section>

@@ -5,6 +5,7 @@
 {% assign shown = 0 %}
 <div class="event-list">
 {% for event in events %}
+  {% if include.limit and shown >= include.limit %}{% break %}{% endif %}
   {% assign end_date = event.event_end | default: event.event_date | date: "%Y-%m-%d" %}
   {% assign show = false %}
   {% if include.mode == 'past' %}
@@ -12,7 +13,7 @@
   {% else %}
     {% if end_date >= today %}{% assign show = true %}{% endif %}
   {% endif %}
-  {% if show %}{% unless event.url and editorial_urls contains event.url %}{% include event-card.html item=event %}{% assign shown = shown | plus: 1 %}{% endunless %}{% endif %}
+  {% if show %}{% unless event.url and editorial_urls contains event.url %}{% include event-card.html item=event heading=include.heading %}{% assign shown = shown | plus: 1 %}{% endunless %}{% endif %}
 {% endfor %}
 </div>
 {% if shown == 0 %}<p>Ingen arrangementer i denne oversikten.</p>{% endif %}

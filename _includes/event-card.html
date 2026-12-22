@@ -40,7 +40,7 @@
     <div class="event-card-top">
       <div class="event-card-heading">
         {% if editorial.type %}<p class="event-type">{{ editorial.type | escape }}</p>{% endif %}
-        <h2><a href="{% if listing.external_url %}{{ event_link | escape }}{% else %}{{ event_link | relative_url }}{% endif %}">{{ editorial.title | default: listing.title | escape }}</a></h2>
+        {% if include.heading == 'h3' %}<h3>{% else %}<h2>{% endif %}<a href="{% if listing.external_url %}{{ event_link | escape }}{% else %}{{ event_link | relative_url }}{% endif %}">{{ editorial.title | default: listing.title | escape }}</a>{% if include.heading == 'h3' %}</h3>{% else %}</h2>{% endif %}
       </div>
       {% if editorial.logo %}<img class="event-logo" src="{{ '/assets/images/maintainers/' | append: editorial.logo | relative_url }}" alt="{{ editorial.logo_alt | escape }}" width="94" height="52" loading="lazy">{% endif %}
     </div>
