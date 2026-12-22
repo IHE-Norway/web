@@ -1,4 +1,227 @@
 {
-  "eu": {},
-  "ihe": {}
+  "eu": {
+    "health-data-api": {
+      "date": "2026-03-13",
+      "package_status": "ballot",
+      "publication": "https://euridice.org/eu-health-data-api/",
+      "source": "https://euridice.org/specifications/",
+      "status": "Ballot",
+      "version": "1.0.0-ballot",
+      "version_source": "https://hl7.eu/fhir/health-data-api/package-list.json",
+      "version_url": "https://hl7.eu/fhir/health-data-api/1.0.0-ballot"
+    },
+    "hospital-discharge": {
+      "date": "2026-10-16",
+      "package_status": "trial-use",
+      "publication": "https://euridice.org/specifications-eu-hospital-discharge-report/",
+      "source": "https://euridice.org/specifications/",
+      "status": "Draft",
+      "version": "1.0.0",
+      "version_source": "https://hl7.eu/fhir/hdr/package-list.json",
+      "version_url": "https://hl7.eu/fhir/hdr/1.0.0"
+    },
+    "imaging-manifest": {
+      "date": "2026-10-16",
+      "package_status": "ballot",
+      "publication": "https://euridice.org/mado/",
+      "source": "https://euridice.org/specifications/",
+      "status": "IHE-MADO additions ballot",
+      "version": "1.0.0-ballot",
+      "version_source": "https://hl7.eu/fhir/imaging-manifest/package-list.json",
+      "version_url": "https://hl7.eu/fhir/imaging-manifest/1.0.0-ballot"
+    },
+    "imaging-report": {
+      "date": "2026-03-16",
+      "package_status": "ballot",
+      "publication": "https://euridice.org/specifications-imaging-report-fhir-ig/",
+      "source": "https://euridice.org/specifications/",
+      "status": "Ballot",
+      "version": "1.0.0-ballot",
+      "version_source": "https://hl7.eu/fhir/imaging/package-list.json",
+      "version_url": "https://hl7.eu/fhir/imaging/1.0.0-ballot"
+    },
+    "laboratory": {
+      "date": "2026-10-16",
+      "package_status": "trial-use",
+      "publication": "https://euridice.org/specifications-eu-laboratory-report-specification/",
+      "source": "https://euridice.org/specifications/",
+      "status": "Published",
+      "version": "2.1.0",
+      "version_source": "https://hl7.eu/fhir/laboratory/package-list.json",
+      "version_url": "https://hl7.eu/fhir/laboratory/2.1.0"
+    },
+    "medication": {
+      "date": "2026-05-11",
+      "package_status": "trial-use",
+      "publication": "https://euridice.org/specifications-eu-medication-prescription-and-dispense/",
+      "source": "https://euridice.org/specifications/",
+      "status": "Published",
+      "version": "1.0.0",
+      "version_source": "https://hl7.eu/fhir/mpd/package-list.json",
+      "version_url": "https://hl7.eu/fhir/mpd/1.0.0"
+    },
+    "patient-summary": {
+      "date": "2026-06-06",
+      "package_status": "ballot",
+      "publication": "https://euridice.org/specifications-eu-patient-summary/",
+      "source": "https://euridice.org/specifications/",
+      "status": "Ballot",
+      "version": "1.0.0-ballot",
+      "version_source": "https://hl7.eu/fhir/eps/package-list.json",
+      "version_url": "https://hl7.eu/fhir/eps/1.0.0-ballot"
+    }
+  },
+  "ihe": {
+    "atna": {
+      "publication": "https://profiles.ihe.net/ITI/TF/Volume1/ch-9.html",
+      "source": "https://profiles.ihe.net/ITI/TF/Volume1/index.html",
+      "status": "Final Text"
+    },
+    "balp": {
+      "date": "2025-10-31",
+      "package_status": "trial-use",
+      "publication": "https://profiles.ihe.net/ITI/BALP/index.html",
+      "source": "https://profiles.ihe.net/ITI/",
+      "status": "Trial Implementation",
+      "version": "1.1.4",
+      "version_source": "https://profiles.ihe.net/ITI/BALP/package-list.json",
+      "version_url": "https://profiles.ihe.net/ITI/BALP/1.1.4"
+    },
+    "bpd": {
+      "publication": "https://profiles.ihe.net/ITI/TF/Volume1/ch-19.html",
+      "source": "https://profiles.ihe.net/ITI/TF/Volume1/index.html",
+      "status": "Final Text"
+    },
+    "idr": {
+      "date": "2026-03-08",
+      "publication": "https://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_Suppl_IDR_PhII_Rev1-2_PC_2026-03-04.pdf",
+      "source": "https://profiles.ihe.net/RAD/",
+      "status": "Public Comment"
+    },
+    "iua": {
+      "date": "2026-06-18",
+      "publication": "https://profiles.ihe.net/ITI/IUA/index.html",
+      "source": "https://profiles.ihe.net/ITI/",
+      "status": "Trial Implementation"
+    },
+    "mado": {
+      "date": "2026-09-03",
+      "package_status": "trial-use",
+      "publication": "https://profiles.ihe.net/RAD/MADO/index.html",
+      "source": "https://profiles.ihe.net/RAD/",
+      "status": "Trial Implementation",
+      "version": "1.0.0",
+      "version_source": "https://profiles.ihe.net/RAD/MADO/package-list.json",
+      "version_url": "https://profiles.ihe.net/RAD/MADO/1.0.0"
+    },
+    "mcsd": {
+      "date": "2025-05-21",
+      "package_status": "trial-use",
+      "publication": "https://profiles.ihe.net/ITI/mCSD/index.html",
+      "source": "https://profiles.ihe.net/ITI/",
+      "status": "Trial Implementation",
+      "version": "4.0.0",
+      "version_source": "https://profiles.ihe.net/ITI/mCSD/package-list.json",
+      "version_url": "https://profiles.ihe.net/ITI/mCSD/4.0.0"
+    },
+    "mhd": {
+      "date": "2026-10-18",
+      "package_status": "trial-use",
+      "publication": "https://profiles.ihe.net/ITI/MHD/index.html",
+      "source": "https://profiles.ihe.net/ITI/",
+      "status": "Trial Implementation",
+      "version": "4.2.5",
+      "version_source": "https://profiles.ihe.net/ITI/MHD/package-list.json",
+      "version_url": "https://profiles.ihe.net/ITI/MHD/4.2.5"
+    },
+    "mhdx": {
+      "date": "2023-08-04",
+      "publication": "https://profiles.ihe.net/ITI/MHDS/index.html",
+      "source": "https://profiles.ihe.net/ITI/",
+      "status": "Trial Implementation",
+      "version": "2.3.1"
+    },
+    "npfs": {
+      "date": "2023-11-17",
+      "publication": "https://profiles.ihe.net/ITI/NPFS/index.html",
+      "source": "https://profiles.ihe.net/ITI/",
+      "status": "Trial Implementation",
+      "version": "2.2.0"
+    },
+    "pdq": {
+      "publication": "https://profiles.ihe.net/ITI/TF/Volume1/ch-8.html",
+      "source": "https://profiles.ihe.net/ITI/TF/Volume1/index.html",
+      "status": "Final Text"
+    },
+    "pdqm": {
+      "date": "2025-11-04",
+      "package_status": "trial-use",
+      "publication": "https://profiles.ihe.net/ITI/PDQm/index.html",
+      "source": "https://profiles.ihe.net/ITI/",
+      "status": "Trial Implementation",
+      "version": "3.2.0",
+      "version_source": "https://profiles.ihe.net/ITI/PDQm/package-list.json",
+      "version_url": "https://profiles.ihe.net/ITI/PDQm/3.2.0"
+    },
+    "pix": {
+      "publication": "https://profiles.ihe.net/ITI/TF/Volume1/ch-5.html",
+      "source": "https://profiles.ihe.net/ITI/TF/Volume1/index.html",
+      "status": "Final Text"
+    },
+    "pixm": {
+      "date": "2025-11-04",
+      "package_status": "trial-use",
+      "publication": "https://profiles.ihe.net/ITI/PIXm/index.html",
+      "source": "https://profiles.ihe.net/ITI/",
+      "status": "Trial Implementation",
+      "version": "3.1.0",
+      "version_source": "https://profiles.ihe.net/ITI/PIXm/package-list.json",
+      "version_url": "https://profiles.ihe.net/ITI/PIXm/3.1.0"
+    },
+    "qedm": {
+      "date": "2024-12-05",
+      "package_status": "trial-use",
+      "publication": "https://profiles.ihe.net/PCC/QEDm/index.html",
+      "source": "https://profiles.ihe.net/PCC/",
+      "status": "Trial Implementation",
+      "version": "3.0.0",
+      "version_source": "https://profiles.ihe.net/PCC/QEDm/package-list.json",
+      "version_url": "https://profiles.ihe.net/PCC/QEDm/3.0.0"
+    },
+    "xca": {
+      "publication": "https://profiles.ihe.net/ITI/TF/Volume1/ch-18.html",
+      "source": "https://profiles.ihe.net/ITI/TF/Volume1/index.html",
+      "status": "Final Text"
+    },
+    "xcpd": {
+      "publication": "https://profiles.ihe.net/ITI/TF/Volume1/ch-27.html",
+      "source": "https://profiles.ihe.net/ITI/TF/Volume1/index.html",
+      "status": "Final Text"
+    },
+    "xd-lab": {
+      "publication": "https://profiles.ihe.net/PaLM/",
+      "source": "https://profiles.ihe.net/PaLM/",
+      "status": "Final Text"
+    },
+    "xdr": {
+      "publication": "https://profiles.ihe.net/ITI/TF/Volume1/ch-15.html",
+      "source": "https://profiles.ihe.net/ITI/TF/Volume1/index.html",
+      "status": "Final Text"
+    },
+    "xds": {
+      "publication": "https://profiles.ihe.net/ITI/TF/Volume1/ch-10.html",
+      "source": "https://profiles.ihe.net/ITI/TF/Volume1/index.html",
+      "status": "Final Text"
+    },
+    "xds-i": {
+      "publication": "https://profiles.ihe.net/RAD/",
+      "source": "https://profiles.ihe.net/RAD/",
+      "status": "Final Text"
+    },
+    "xua": {
+      "publication": "https://profiles.ihe.net/ITI/TF/Volume1/ch-13.html",
+      "source": "https://profiles.ihe.net/ITI/TF/Volume1/index.html",
+      "status": "Final Text"
+    }
+  }
 }
