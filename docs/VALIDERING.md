@@ -25,3 +25,7 @@ SEO-kontrollen inkluderer en test av interne mål, ankre og navigerbarhet fra fo
 - Ukentlig workflow, regresjonstester, kildekontroll, rapport og Gmail-varsling er kjørt i GitHub Actions. Første kjøring fant 29 metadataforslag og én kildeusikkerhet (MPD).
 - Etter korrigert Actions-innstilling fullførte ny kjøring; eksisterende pull request ble gjenbrukt, og Gmail API aksepterte varselet. Ny automatisk PR-opprettelse etter rettighetsendringen og faktisk e-postmottak gjenstår å bekrefte.
 - Se [driftsveiledning for profilvakten](PROFILVAKT.md) for kjørelogg, avgrensning og godkjenningsrutine.
+
+## Arrangementsvakt – 22.12.2026
+
+- Sju nettverksfrie regresjonstester for iCal, HTML, dato/tid, avlysning, kildevalidering, historikk og duplikater er bestått lokalt. Liveimport og automatisk Pages-bygg skal bekreftes i GitHub Actions. Se [arrangementsvakt](ARRANGEMENTSVAKT.md).

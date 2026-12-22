@@ -1,0 +1,67 @@
+name: Arrangementsvakt – IHE Norge
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/eventwatch.yml'
+      - 'scripts/eventwatch*.py'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: ihe-eventwatch
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Installer parser
+        run: python3 -m pip install lxml==6.1.1
+      - name: Test kildeparserne
+        run: python3 -m unittest discover -s scripts -p "eventwatch_tests.py"
+      - name: Hent og sammenlign arrangementer
+        id: scan
+        run: python3 scripts/eventwatch.py
+      - name: Publiser endrede data
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- _data/external_events.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Arrangementsvakt: oppdater arrangementskalender"
+            git push origin HEAD:main
+          else
+            echo "Ingen endringer i kildedata."
+          fi
+      - name: Be om nytt Pages-bygg
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A push with GITHUB_TOKEN does not itself trigger branch-based Pages.
+          # Rebuild even when unchanged to move ended events into the archive.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '.status'
+      - name: Lagre rapport
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: arrangementsvakt-rapport
+          path: eventwatch-report.txt
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Varsle ved kildefeil eller teknisk feil
+        if: always() && (failure() || steps.scan.outputs.warnings != '0')
+        env:
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+          GMAIL_FROM: ${{ secrets.GMAIL_FROM }}
+        run: python3 scripts/eventwatch_mail.py

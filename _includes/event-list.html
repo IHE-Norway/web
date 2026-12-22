@@ -1,5 +1,6 @@
 {% assign today = site.time | date: "%Y-%m-%d" %}
-{% assign events = site.events | sort: "event_date" %}
+{% assign editorial_urls = site.data.external_events.items | map: 'editorial_url' | compact %}
+{% assign events = site.events | concat: site.data.external_events.items | sort: 'event_date' %}
 {% if include.mode == 'past' %}{% assign events = events | reverse %}{% endif %}
 {% assign shown = 0 %}
 {% for event in events %}
@@ -10,6 +11,6 @@
   {% else %}
     {% if end_date >= today %}{% assign show = true %}{% endif %}
   {% endif %}
-  {% if show %}{% include list-row.html item=event %}{% assign shown = shown | plus: 1 %}{% endif %}
+  {% if show %}{% unless event.url and editorial_urls contains event.url %}{% include list-row.html item=event %}{% assign shown = shown | plus: 1 %}{% endunless %}{% endif %}
 {% endfor %}
 {% if shown == 0 %}<p>Ingen arrangementer i denne oversikten.</p>{% endif %}

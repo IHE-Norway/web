@@ -15,6 +15,10 @@ Ny Markdown-fil i _posts med dato i filnavnet, f.eks. YYYY-MM-DD-tittel.md. Meta
 ## Arrangement
 Opprett Markdown i _events med title, description og event_date (YYYY-MM-DD). Legg til event_end (YYYY-MM-DD) for arrangementer over flere dager. Forsiden viser inntil to kommende eller pågående arrangementer ved siste Jekyll-bygg; arrangementer blir liggende i full oversikt. Ikke publiser dato, sted eller påmelding før det er bekreftet.
 
+## Automatisk arrangementsvakt
+
+Eksterne arrangementer hentes daglig fra EURIDICEs iCal-feed og IHE Europes webinaroversikt. Redaksjonelle arrangementer i `_events/` beholdes; importer ligger i `_data/external_events.json`. Ved kildefeil beholdes sist kjente data for den berørte kilden, og post@ihe-norge.no varsles. Ikke rediger importfilen manuelt i normal drift. Se [driftsveiledning](ARRANGEMENTSVAKT.md).
+
 ## Forvaltning
 Utpek minst to eiere i organisasjonen. Bruk personlige kontoer med tofaktorautentisering og minste nødvendige tilgang. Gjennomgå lenker og innhold kvartalsvis. Ikke lagre pasientdata, tilgangsnøkler eller interne dokumenter. Avklar lisens for tekst og kode; IHE-logoen har egne bruksregler og omfattes ikke av eventuell kode­lisens.
 

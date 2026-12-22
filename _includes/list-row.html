@@ -1,6 +1,8 @@
 {% assign listing = include.item %}
 <article class="list-row">
-  <p class="meta">{% if listing.event_date %}Arrangement · {{ listing.event_date | date: "%d.%m.%Y" }}{% else %}{{ listing.date | date: "%d.%m.%Y" }}{% endif %}</p>
-  <h3><a href="{{ listing.url | relative_url }}">{{ listing.title | escape }}</a></h3>
+  <p class="meta">{% if listing.event_date %}Arrangement · {{ listing.event_date | date: "%d.%m.%Y" }}{% if listing.event_end and listing.event_end != listing.event_date %} – {{ listing.event_end | date: "%d.%m.%Y" }}{% endif %}{% if listing.event_time and listing.event_time != '' %} · {{ listing.event_time | escape }}{% if listing.event_end_time and listing.event_end_time != '' %}–{{ listing.event_end_time | escape }}{% endif %} (norsk tid){% endif %}{% if listing.source %} · {{ listing.source | escape }}{% endif %}{% else %}{{ listing.date | date: "%d.%m.%Y" }}{% endif %}</p>
+  <h3>{% if listing.external_url %}<a href="{{ listing.external_url | escape }}">{{ listing.title | escape }} ↗</a>{% else %}<a href="{{ listing.url | relative_url }}">{{ listing.title | escape }}</a>{% endif %}</h3>
+  {% if listing.venue and listing.venue != '' %}<p>{{ listing.venue | escape }}</p>{% endif %}
   {% if listing.description %}<p>{{ listing.description | escape }}</p>{% endif %}
+  {% if listing.editorial_url %}<p><a href="{{ listing.editorial_url | relative_url }}">Les mer om Connectathon</a></p>{% endif %}
 </article>

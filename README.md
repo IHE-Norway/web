@@ -23,6 +23,7 @@ Alle filer i et offentlig repo er offentlige, også dokumentasjon ekskludert fra
 - om-oss, spesifikasjoner, testing, praksis, ehds, medlemskap, ressurser, nyheter: innhold.
 - docs: designmanual, redaksjonell veiledning, driftsveiledning og validering. Ikke med i bygget.
 - scripts: lenkesjekk, profilvakt, Gmail-varsling og lokale regresjonstester. Ikke med i bygget.
+- _data/external_events.json: arrangementsvaktens eksterne arrangementsmetadata.
 - _data/profile_status.json: godkjente status-, versjons- og datometadata fra profilvakten.
 
 ## Redaktører
@@ -33,7 +34,8 @@ Alle filer i et offentlig repo er offentlige, også dokumentasjon ekskludert fra
 
 - Lenkesjekken kontrollerer eksterne lenker ukentlig og sender rapport til post@ihe-norge.no. Se [redaksjonell veiledning](docs/REDAKSJON.md#automatisk-lenkesjekk).
 - Profilvakten kontrollerer publikasjonsstatus for eksisterende IHE-profiler og europeiske implementeringsguider hver mandag. Nye funn foreslås i en pull request og varsles på e-post; ingen endringer publiseres uten manuell godkjenning. Se [Profilvakt – drift og feilsøking](docs/PROFILVAKT.md).
-- Begge bruker GitHub Actions og samme Gmail API-oppsett. Ingen separat server er nødvendig.
+- Arrangementsvakten henter daglig EURIDICEs iCal-feed og IHE Europes webinaroversikt. Eksterne arrangementer oppdateres automatisk; norske arrangementer vedlikeholdes redaksjonelt. Se [Arrangementsvakt – drift og feilsøking](docs/ARRANGEMENTSVAKT.md).
+- Kontrollene bruker GitHub Actions og samme Gmail API-oppsett. Ingen separat server er nødvendig.
 
 ## Lokal utvikling (frivillig)
 

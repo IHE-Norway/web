@@ -61,7 +61,7 @@ Fire hovedkategorier. Nettadresser er relative til testnettstedet https://ihe-no
 
 ## Nyheter, arrangementer og sidefot
 - Nyhetsartikler fra `_posts/` med datobasert URL. Gjeldende: `/nyheter/2026/12/17/nettsted-prototype/` (prototypenyhet, fjernes før lansering).
-- Arrangementer fra `_events/` med dato og automatisk fordeling på kommende/tidligere ved bygg. Gjeldende: `/nyheter/arrangementer/connectathon-2027/`.
+- Arrangementer fra `_events/` og daglig importerte metadata i `_data/external_events.json`, med automatisk fordeling på kommende/tidligere ved bygg. Gjeldende: `/nyheter/arrangementer/connectathon-2027/`.
 - Sidefot: `/kontakt/`, `/personvern/`, `/tilgjengelighet/`. Teknisk side: `/404.html`.
 - Maskinlesbart nettstedkart genereres automatisk som `sitemap.xml`.
 
