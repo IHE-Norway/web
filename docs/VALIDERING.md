@@ -28,4 +28,4 @@ SEO-kontrollen inkluderer en test av interne mål, ankre og navigerbarhet fra fo
 
 ## Arrangementsvakt – 22.12.2026
 
-- Sju nettverksfrie regresjonstester for iCal, HTML, dato/tid, avlysning, kildevalidering, historikk og duplikater er bestått lokalt. Liveimport og automatisk Pages-bygg skal bekreftes i GitHub Actions. Se [arrangementsvakt](ARRANGEMENTSVAKT.md).
+- Sju nettverksfrie regresjonstester for iCal, HTML, dato/tid, avlysning, kildevalidering, historikk og duplikater er bestått lokalt. [Første GitHub Actions-kjøring](https://github.com/IHE-Norway/web/actions/runs/51087927597) bestod: begge kilder svarte, to kommende arrangementer ble importert, datafilen ble committet og Pages-bygg ble satt i kø. SEO-kontrollen bestod. En foreldet IHE Europe-kunngjøring er fjernet fra arkivet; kun kommende IHE-webinarer importeres videre. Feilvarsel er ikke utløst under denne feilfrie kjøringen. Se [arrangementsvakt](ARRANGEMENTSVAKT.md).

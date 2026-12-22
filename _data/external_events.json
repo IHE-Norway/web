@@ -1,17 +1,6 @@
 {
   "items": [
     {
-      "event_date": "2026-11-25",
-      "event_end": "2026-11-25",
-      "event_end_time": "",
-      "event_time": "",
-      "external_url": "https://www.ihe-europe.net/IHE_Europe_Webinars",
-      "id": "ihe:building a sustainable ehds euridice update november 2026:2026-11-25",
-      "source": "IHE Europe",
-      "title": "Building a Sustainable EHDS: EURIDICE Update November 2026",
-      "venue": "Nettbasert"
-    },
-    {
       "event_date": "2027-04-05",
       "event_end": "2027-04-09",
       "event_end_time": "",
@@ -60,18 +49,6 @@
         "venue": "Fokkler Terminal, Binckhorstlaan 249, The Hague, 2516 BB, Netherlands"
       }
     ],
-    "IHE Europe": [
-      {
-        "event_date": "2026-11-25",
-        "event_end": "2026-11-25",
-        "event_end_time": "",
-        "event_time": "",
-        "external_url": "https://www.ihe-europe.net/IHE_Europe_Webinars",
-        "id": "ihe:building a sustainable ehds euridice update november 2026:2026-11-25",
-        "source": "IHE Europe",
-        "title": "Building a Sustainable EHDS: EURIDICE Update November 2026",
-        "venue": "Nettbasert"
-      }
-    ]
+    "IHE Europe": []
   }
 }

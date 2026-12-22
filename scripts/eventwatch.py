@@ -173,11 +173,17 @@ def main():
             # An unexpectedly empty feed must not erase still-current events.
             if name=="EURIDICE" and not rows and any(e["event_end"]>=today for e in sources[name]):
                 raise ValueError("Tom kalender med tidligere kommende arrangementer")
-            sources[name] = merge(sources[name],rows,today)
+            if name == "IHE Europe":
+                # The announcement page often retains obsolete dates even after rescheduling.
+                # Do not build a historical archive from that page.
+                sources[name] = [e for e in rows if e["event_end"] >= today]
+            else:
+                sources[name] = merge(sources[name],rows,today)
             report.append(f"{name}: {len(rows)} kildeoppføringer")
         except Exception as exc:
             warnings.append(f"{name}: {type(exc).__name__} – sist kjente data beholdes")
     # Keep source-specific snapshots so one source failure does not suppress the other.
+    sources["IHE Europe"] = [e for e in sources["IHE Europe"] if e["event_end"] >= today]
     items = combine(sources)
     result = {"sources":sources,"items":items}
     DATA.parent.mkdir(parents=True,exist_ok=True)
