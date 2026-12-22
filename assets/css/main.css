@@ -870,3 +870,49 @@ ul,ol {
 .eu-guide-body{padding:0 1rem 1rem}
 @media(max-width:600px){.eu-guide summary{grid-template-columns:minmax(0,1fr) 1rem;gap:.55rem}.guide-maintainers{grid-row:2;grid-column:1;justify-items:start}.guide-chevron{grid-column:2;grid-row:1}.maintainer-logos img{width:54px;height:38px}}
 @media(prefers-reduced-motion:reduce){.guide-chevron{transition:none}}
+
+/* Board representation on the About IHE Norway landing page. */
+.board-section {
+  margin:2rem 0;
+  padding:clamp(1rem,3vw,1.75rem);
+  background:var(--tint);
+  border-left:4px solid var(--accent);
+  border-radius:var(--radius);
+}
+
+.article .board-section h2 {
+  margin-top:0;
+}
+
+.board-organizations {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  list-style:none;
+  margin:1.25rem 0 0;
+  padding:0;
+}
+
+.board-organizations li {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-height:88px;
+  padding:16px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  color:var(--primary);
+  font-weight:700;
+  line-height:1.3;
+  overflow-wrap:anywhere;
+}
+
+@media(max-width:700px) {
+  .board-organizations { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:390px) {
+  .board-organizations { grid-template-columns:1fr; }
+}
