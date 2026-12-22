@@ -33,7 +33,7 @@ IHE-samarbeidet omfatter utvikling, implementering og testing av standardbaserte
   <section class="collaboration-panel" id="collaboration-panel-international" aria-labelledby="collaboration-international-title">
     <h2 id="collaboration-international-title">IHE International</h2>
     <p>IHE International koordinerer det globale arbeidet med utvikling og forvaltning av IHEs integrasjonsprofiler og tekniske rammeverk. Arbeidet er organisert i kliniske og tekniske fagdomener, der representanter fra helsetjenesten, leverandører og andre fagmiljøer samarbeider om å identifisere samhandlingsbehov og utvikle standardbaserte løsninger.</p>
-    <p><a class="button secondary" href="https://www.ihe.net/">Besøk IHE International</a> <a href="https://www.ihe.net/about_ihe/governance/">Organisering og styring</a></p>
+    <p><a class="button secondary" href="https://www.ihe.net/">Besøk IHE International</a></p>
     <h3>Fra kliniske behov til internasjonale profiler</h3>
     <p>Et særtrekk ved IHEs metodikk er at kliniske problemstillinger danner grunnlaget for utviklingen av tekniske spesifikasjoner. Fagdomene har normalt en planleggingskomité og en teknisk komité.</p>
     <ol class="collaboration-process" role="list">
@@ -85,7 +85,7 @@ IHE-samarbeidet omfatter utvikling, implementering og testing av standardbaserte
   <section class="collaboration-panel" id="collaboration-panel-europe" aria-labelledby="collaboration-europe-title">
     <h2 id="collaboration-europe-title">IHE Europe</h2>
     <p>IHE Europe samordner det europeiske IHE-samarbeidet og bidrar til at internasjonale integrasjonsprofiler tas i bruk i europeiske helsesystemer. Organisasjonen ivaretar europeiske behov i det internasjonale utviklingsarbeidet og legger til rette for samarbeid mellom nasjonale IHE-organisasjoner, leverandører, helsemyndigheter og andre standardiseringsorganisasjoner.</p>
-    <p><a class="button secondary" href="https://www.ihe-europe.net/">Besøk IHE Europe</a> <a href="https://www.ihe-europe.net/about-us/organization">Organisering og styring</a></p>
+    <p><a class="button secondary" href="https://www.ihe-europe.net/">Besøk IHE Europe</a></p>
     <h3>Task Forces</h3>
     <p>Arbeidsgruppene samler fagmiljøer om konkrete samhandlingsbehov, med vekt på praktisk anvendelse og europeiske forhold.</p>
     <ul class="collaboration-list" role="list">

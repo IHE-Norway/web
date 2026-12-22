@@ -1049,8 +1049,6 @@ ul,ol {
 }
 
 .collaboration-process li span { font-size:.88rem; color:var(--muted); }
-.collaboration-process li:last-child { background:var(--primary); color:#fff; }
-.collaboration-process li:last-child span { color:#fff; }
 
 .collaboration-details {
   border:1px solid var(--line);
