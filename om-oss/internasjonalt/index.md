@@ -130,6 +130,20 @@ IHE-samarbeidet omfatter utvikling, implementering og testing av standardbaserte
   </section>
 </fieldset>
 
+<section class="collaboration-catalyst" aria-labelledby="collaboration-catalyst-title">
+  <div class="collaboration-catalyst-logo">
+    <!-- Official logo: https://ihe-catalyst.net/wp-content/uploads/2024/03/ihe-catalyst-logo.jpg -->
+    <img src="{{ '/assets/images/maintainers/ihe-catalyst.jpg' | relative_url }}" alt="IHE Catalyst" width="368" height="216" loading="lazy">
+  </div>
+  <div class="collaboration-catalyst-content">
+    <h2 id="collaboration-catalyst-title">IHE Catalyst – fra spesifikasjon til fungerende samhandling</h2>
+    <p>IHE Catalyst er en selvstendig, ideell organisasjon etablert av IHE Europe og IHE USA for å styrke praktisk anvendelse av IHE-profiler og internasjonale standarder. Organisasjonen tilbyr teknisk kompetanse, testverktøy og implementeringsstøtte til myndigheter, helsevirksomheter og leverandører over hele verden.</p>
+    <p>Gjennom videreutvikling av testplattformen Gazelle, støtte til Connectathon og Projectathon og tjenester knyttet til interoperabilitetstesting og kvalitetssikring, bidrar IHE Catalyst til å omsette tekniske spesifikasjoner til fungerende samhandlingsløsninger i helsetjenesten.</p>
+    <p><a class="button secondary" href="https://ihe-catalyst.net/">Besøk IHE Catalyst</a></p>
+    <p class="collaboration-catalyst-links">Les også: <a href="{{ '/testing/' | relative_url }}">Testing og Connectathon</a> · <a href="{{ '/praksis/gazelle/' | relative_url }}">Testverktøy og Gazelle</a></p>
+  </div>
+</section>
+
 <section class="collaboration-contact" aria-labelledby="collaboration-contact-title">
   <h2 id="collaboration-contact-title">Ønsker du å bidra internasjonalt?</h2>
   <p>Kontakt IHE Norge for informasjon om relevante faggrupper og muligheter for deltakelse.</p>
